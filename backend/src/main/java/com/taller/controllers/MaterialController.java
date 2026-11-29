@@ -28,7 +28,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/materiales")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class MaterialController {
 
     @Autowired

@@ -20,7 +20,7 @@ import java.util.*;
  */
 @RestController
 @RequestMapping("/api/citas")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class CitaPreviaController {
 
     @Autowired
