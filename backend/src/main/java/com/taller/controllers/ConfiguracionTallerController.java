@@ -15,7 +15,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/configuracion")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class ConfiguracionTallerController {
 
     @Autowired
