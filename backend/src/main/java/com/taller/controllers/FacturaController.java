@@ -13,7 +13,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/facturas")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class FacturaController {
 
     @Autowired

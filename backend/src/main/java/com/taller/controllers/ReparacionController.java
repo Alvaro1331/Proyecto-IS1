@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
  */
 @RestController
 @RequestMapping("/api/reparaciones")
-@CrossOrigin(origins = "*")
+@CrossOrigin(originPatterns = "*")
 public class ReparacionController {
 
     @Autowired
