@@ -2158,18 +2158,18 @@
         </div>
         <div class="hu-body">
             <div class="hu-enunciado">
-                <strong>Historia de Usuario:</strong> Como administrador del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde la pesta&#241;a de Personal del Taller, para acceder de forma segura al panel de administraci&#243;n (<code>dashboard-admin.html</code>) y gestionar empleados, asignaciones, presupuestos, almac&#233;n y tesorer&#237;a impidiendo el acceso a otros roles.
+                <strong>Historia de Usuario:</strong> Como administrador del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde el acceso de personal del taller, para entrar de forma segura a mi panel de administraci&#243;n y gestionar empleados, asignaciones, presupuestos, almac&#233;n y tesorer&#237;a impidiendo el acceso a otros roles.
             </div>
             <div class="hu-block">
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
                 <p>Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:</p>
 <ul>
-<li><strong>Independiente (I):</strong> Se centra &#250;nicamente en autenticar al perfil <code>ADMIN</code> mediante <code>POST /api/usuarios/login</code> y proteger <code>dashboard-admin.html</code>, sin depender del acceso de clientes ni de otros m&#243;dulos operativos.</li>
-<li><strong>Negociable (N):</strong> Permite acordar con el equipo la disposici&#243;n de la pesta&#241;a <em>Personal del Taller</em> en <code>login.html</code> y c&#243;mo mostrar el nombre y la etiqueta <code>ADMINISTRADOR</code> en la cabecera mediante <code>pintarCabeceraUsuario</code>.</li>
-<li><strong>Valiosa (V):</strong> Protege las funciones m&#225;s sensibles del negocio (alta de empleados, tesorer&#237;a y caja, configuraci&#243;n de m&#225;rgenes/tarifas y supervisi&#243;n de mec&#225;nicos), impidiendo que clientes u otros empleados sin privilegios puedan consultarlas o alterarlas.</li>
-<li><strong>Estimable (E):</strong> Alcance t&#233;cnico bien medido: formulario de acceso en <code>login.html</code>, validaci&#243;n de hash BCrypt en <code>UsuarioController.login</code> / <code>UsuarioService.login</code> sin exponer la clave ni el hash en <code>UsuarioResponseDTO</code>, sesi&#243;n en <code>sessionStorage</code> y guarda <code>requireAuth(['ADMIN'])</code>.</li>
-<li><strong>Peque&#241;a (S):</strong> Al desgajarse de la &#201;pica <code>HU #36</code>, queda acotada a un &#250;nico rol y puede implementarse y probarse en ~1 d&#237;a dentro de un Sprint.</li>
-<li><strong>Testeable (T):</strong> Se verifica f&#225;cilmente entrando con una cuenta <code>ADMIN</code> para comprobar la redirecci&#243;n a <code>dashboard-admin.html</code>, probando credenciales err&#243;neas (<code>401</code>), intentando acceder sin sesi&#243;n o con otro rol para confirmar el bloqueo, y cerrando sesi&#243;n con <code>logout()</code>.</li>
+<li><strong>Independiente (I):</strong> Se centra &#250;nicamente en autenticar al perfil de administrador y proteger el acceso a su panel de gesti&#243;n, de forma aut&#243;noma respecto al inicio de sesi&#243;n de clientes y al resto de m&#243;dulos operativos.</li>
+<li><strong>Negociable (N):</strong> Permite acordar con el equipo la disposici&#243;n visual del acceso para personal del taller y la forma de mostrar en cabecera la identidad y el rol activo del administrador.</li>
+<li><strong>Valiosa (V):</strong> Protege las funciones m&#225;s sensibles del negocio (gesti&#243;n de plantilla, tesorer&#237;a y caja, configuraci&#243;n de m&#225;rgenes y tarifas, y supervisi&#243;n global), impidiendo que clientes u otros empleados sin privilegios puedan consultarlas o alterarlas.</li>
+<li><strong>Estimable (E):</strong> Tiene un alcance funcional claro y medible: validaci&#243;n segura de credenciales del administrador, creaci&#243;n de su sesi&#243;n autenticada sin exponer claves y restricci&#243;n exclusiva de entrada a las vistas administrativas.</li>
+<li><strong>Peque&#241;a (S):</strong> Al desgajarse de la &#201;pica <code>HU #36</code> para un &#250;nico rol, queda perfectamente acotada a ~1 d&#237;a de trabajo dentro de un Sprint.</li>
+<li><strong>Testeable (T):</strong> Se verifica f&#225;cilmente iniciando sesi&#243;n con credenciales v&#225;lidas de administrador para comprobar el acceso a su panel, probando claves incorrectas para verificar el rechazo, intentando entrar sin sesi&#243;n o con otro rol para confirmar el bloqueo y validando el cierre de sesi&#243;n.</li>
 </ul>
 
             </div>
@@ -2184,11 +2184,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Imprescindible para habilitar la administraci&#243;n del taller y garantizar que solo el administrador pueda acceder al control econ&#243;mico, la gesti&#243;n de plantilla y la supervisi&#243;n global.</p>
+                    <p>Imprescindible para habilitar la administraci&#243;n del taller y garantizar que solo el responsable autorizado acceda al control econ&#243;mico, la gesti&#243;n de plantilla y la supervisi&#243;n global.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>Tarea acotada (~1 d&#237;a) centrada en el inicio de sesi&#243;n del rol <code>ADMIN</code> en <code>login.html</code> (<code>handleStaffLogin</code>), la validaci&#243;n en <code>UsuarioService.login</code> y la protecci&#243;n exclusiva <code>requireAuth(['ADMIN'])</code> en <code>dashboard-admin.html</code>.</p>
+                    <p>Tarea acotada (~1 d&#237;a) centrada exclusivamente en la autenticaci&#243;n, redirecci&#243;n y protecci&#243;n de acceso por rol para el perfil de administrador.</p>
                 </div>
             </div>
         </div>
@@ -2207,18 +2207,18 @@
         </div>
         <div class="hu-body">
             <div class="hu-enunciado">
-                <strong>Historia de Usuario:</strong> Como recepcionista del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde la pesta&#241;a de Personal del Taller, para acceder a mi panel de recepci&#243;n (<code>dashboard-recepcionista.html</code>) y gestionar clientes, veh&#237;culos, citas, &#243;rdenes de reparaci&#243;n y facturaci&#243;n seg&#250;n mis permisos.
+                <strong>Historia de Usuario:</strong> Como recepcionista del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde el acceso de personal del taller, para entrar a mi panel de recepci&#243;n y gestionar clientes, veh&#237;culos, citas, &#243;rdenes de reparaci&#243;n y facturaci&#243;n seg&#250;n mis permisos.
             </div>
             <div class="hu-block">
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
                 <p>Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:</p>
 <ul>
-<li><strong>Independiente (I):</strong> Se centra exclusivamente en autenticar al rol <code>RECEPCIONISTA</code> y restringir el acceso a <code>dashboard-recepcionista.html</code>, sin acoplarse al acceso de mec&#225;nicos ni clientes.</li>
-<li><strong>Negociable (N):</strong> Permite acordar la presentaci&#243;n de alertas de error en <code>login.html</code> y la identificaci&#243;n visual de la cabecera (<code>RECEPCIONISTA</code>) al iniciar jornada en mostrador.</li>
-<li><strong>Valiosa (V):</strong> Asegura que &#250;nicamente el personal de recepci&#243;n (y el administrador) pueda consultar fichas personales de clientes, gestionar la agenda de citas y emitir facturas, evitando accesos no autorizados.</li>
-<li><strong>Estimable (E):</strong> Reutiliza el endpoint <code>POST /api/usuarios/login</code> con validaci&#243;n BCrypt en <code>UsuarioService.login</code>, almacenamiento de sesi&#243;n en <code>sessionStorage</code>, redirecci&#243;n en <code>handleStaffLogin</code> y guarda <code>requireAuth(['RECEPCIONISTA', 'ADMIN'])</code>.</li>
-<li><strong>Peque&#241;a (S):</strong> Al separarse de la &#201;pica <code>HU #36</code>, queda acotada a ~1 d&#237;a de trabajo dentro de un Sprint para el acceso y control de permisos del puesto de recepci&#243;n.</li>
-<li><strong>Testeable (T):</strong> Verificable iniciando sesi&#243;n con una cuenta <code>RECEPCIONISTA</code>, comprobando la carga de <code>dashboard-recepcionista.html</code>, validando el error con contrase&#241;a incorrecta y comprobando el bloqueo ante usuarios sin sesi&#243;n o con rol <code>MECANICO</code>/<code>CLIENTE</code>, as&#237; como el bloqueo del recepcionista al intentar abrir <code>dashboard-admin.html</code> o <code>dashboard-mecanico.html</code>.</li>
+<li><strong>Independiente (I):</strong> Se centra exclusivamente en autenticar al perfil de recepci&#243;n y restringir el acceso a su espacio de trabajo en mostrador, sin acoplarse al acceso de mec&#225;nicos ni de clientes.</li>
+<li><strong>Negociable (N):</strong> Permite acordar la presentaci&#243;n de avisos ante credenciales err&#243;neas y la identificaci&#243;n visual del puesto de recepci&#243;n en la cabecera durante la jornada laboral.</li>
+<li><strong>Valiosa (V):</strong> Asegura que &#250;nicamente el personal autorizado de recepci&#243;n (y administraci&#243;n) pueda consultar fichas personales de clientes, organizar la agenda de citas y emitir facturas, protegiendo la privacidad de los datos frente a accesos no autorizados.</li>
+<li><strong>Estimable (E):</strong> Sigue un flujo de autenticaci&#243;n y control de permisos por rol ya conocido por el equipo, por lo que su esfuerzo puede dimensionarse con total precisi&#243;n y sin incertidumbre.</li>
+<li><strong>Peque&#241;a (S):</strong> Al separarse de la &#201;pica <code>HU #36</code>, queda acotada a ~1 d&#237;a de trabajo dentro de un Sprint para el acceso y aislamiento del puesto de recepci&#243;n.</li>
+<li><strong>Testeable (T):</strong> Es verificable iniciando sesi&#243;n con una cuenta de recepcionista, comprobando el acceso a su panel, validando el aviso de error ante contrase&#241;as incorrectas y confirmando tanto el bloqueo a usuarios sin permiso como la prohibici&#243;n de que recepci&#243;n acceda a paneles de administraci&#243;n o mec&#225;nica.</li>
 </ul>
 
             </div>
@@ -2233,11 +2233,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Es esencial para habilitar el puesto de atenci&#243;n al p&#250;blico y proteger la privacidad de los datos personales de los clientes y de la facturaci&#243;n frente a accesos no autorizados.</p>
+                    <p>Es esencial para habilitar el puesto de atenci&#243;n al p&#250;blico y proteger la confidencialidad de los datos personales y de facturaci&#243;n de los clientes.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>Alcance compacto (~1 d&#237;a) sobre el flujo de autenticaci&#243;n de <code>RECEPCIONISTA</code> en <code>login.html</code>, la comprobaci&#243;n en <code>UsuarioService.login</code> y la guarda <code>requireAuth(['RECEPCIONISTA', 'ADMIN'])</code> en <code>dashboard-recepcionista.html</code>.</p>
+                    <p>Alcance compacto (~1 d&#237;a) centrado en la validaci&#243;n de credenciales, redirecci&#243;n y control de acceso exclusivo para el rol de recepcionista.</p>
                 </div>
             </div>
         </div>
@@ -2256,18 +2256,18 @@
         </div>
         <div class="hu-body">
             <div class="hu-enunciado">
-                <strong>Historia de Usuario:</strong> Como mec&#225;nico del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde la pesta&#241;a de Personal del Taller, para acceder a mi panel de taller (<code>dashboard-mecanico.html</code>) y consultar mis reparaciones asignadas, controlar el temporizador de mano de obra, reportar incidencias y registrar piezas utilizadas.
+                <strong>Historia de Usuario:</strong> Como mec&#225;nico del taller, quiero iniciar sesi&#243;n con mi correo electr&#243;nico y contrase&#241;a desde el acceso de personal del taller, para entrar a mi panel t&#233;cnico y consultar mis reparaciones asignadas, controlar el temporizador de mano de obra, reportar incidencias y registrar piezas utilizadas.
             </div>
             <div class="hu-block">
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
                 <p>Esta historia cumple el criterio INVEST de forma clara y adaptada a nuestro proyecto:</p>
 <ul>
-<li><strong>Independiente (I):</strong> Se limita a autenticar al operario con rol <code>MECANICO</code> mediante <code>POST /api/usuarios/login</code> y proteger <code>dashboard-mecanico.html</code>, de manera aut&#243;noma respecto a las vistas de recepci&#243;n, administraci&#243;n o clientes.</li>
-<li><strong>Negociable (N):</strong> Permite acordar la presentaci&#243;n de la cabecera con la etiqueta <code>MEC&#193;NICO</code> y la carga inicial autom&#225;tica de sus reparaciones asignadas tras iniciar sesi&#243;n.</li>
-<li><strong>Valiosa (V):</strong> Permite identificar de forma inequ&#237;voca qu&#233; mec&#225;nico est&#225; trabajando para mostrarle solo sus coches asignados y operar su cron&#243;metro personal, al tiempo que le impide acceder a caja o datos administrativos ajenos a su puesto.</li>
-<li><strong>Estimable (E):</strong> Sigue un flujo claro y medible: validaci&#243;n BCrypt en <code>UsuarioService.login</code>, guardado de sesi&#243;n en <code>sessionStorage</code>, redirecci&#243;n en <code>handleStaffLogin</code> a <code>dashboard-mecanico.html</code> y guarda <code>requireAuth(['MECANICO', 'ADMIN'])</code>.</li>
-<li><strong>Peque&#241;a (S):</strong> Al separarse de la &#201;pica <code>HU #36</code>, queda perfectamente acotada a ~1 d&#237;a de desarrollo dentro de un Sprint para el acceso y aislamiento del rol mec&#225;nico.</li>
-<li><strong>Testeable (T):</strong> Se comprueba iniciando sesi&#243;n con una cuenta <code>MECANICO</code>, verificando el acceso a <code>dashboard-mecanico.html</code>, probando contrase&#241;as err&#243;neas (<code>401</code>), intentando entrar sin sesi&#243;n o como <code>RECEPCIONISTA</code>/<code>CLIENTE</code> y comprobando el bloqueo si el mec&#225;nico intenta abrir <code>dashboard-admin.html</code> o <code>dashboard-recepcionista.html</code>.</li>
+<li><strong>Independiente (I):</strong> Se limita a autenticar al operario con rol de mec&#225;nico y proteger el acceso a su panel t&#233;cnico de trabajo, de manera aut&#243;noma respecto a recepci&#243;n, administraci&#243;n y &#225;rea de clientes.</li>
+<li><strong>Negociable (N):</strong> Permite acordar la identificaci&#243;n visual del operario en pantalla y la presentaci&#243;n inmediata de su cola personal de reparaciones asignadas al iniciar su turno.</li>
+<li><strong>Valiosa (V):</strong> Permite identificar de forma inequ&#237;voca qu&#233; mec&#225;nico est&#225; trabajando en cada veh&#237;culo para mostrarle sus &#243;rdenes asignadas y registrar sus tiempos de mano de obra, impidi&#233;ndole a la vez acceder a caja, facturaci&#243;n o fichas administrativas ajenas a su puesto.</li>
+<li><strong>Estimable (E):</strong> El flujo de verificaci&#243;n de credenciales, inicio de sesi&#243;n y restricci&#243;n de vistas seg&#250;n el rol est&#225; claramente definido y utiliza mecanismos ya dominados por el equipo.</li>
+<li><strong>Peque&#241;a (S):</strong> Al desgajarse de la &#201;pica <code>HU #36</code>, queda acotada a ~1 d&#237;a de desarrollo dentro de un &#250;nico Sprint para el acceso y control de permisos del rol mec&#225;nico.</li>
+<li><strong>Testeable (T):</strong> Se comprueba iniciando sesi&#243;n con una cuenta de mec&#225;nico, verificando la carga de su panel t&#233;cnico, probando credenciales err&#243;neas para confirmar el rechazo y validando que ni otros perfiles no autorizados entren a su vista ni el mec&#225;nico pueda acceder a administraci&#243;n o recepci&#243;n.</li>
 </ul>
 
             </div>
@@ -2282,11 +2282,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Es imprescindible para que cada operario acceda a sus &#243;rdenes de reparaci&#243;n asignadas y registre su trabajo t&#233;cnico bajo su propia identidad verificada.</p>
+                    <p>Es imprescindible para que cada operario acceda &#250;nicamente a sus &#243;rdenes asignadas y registre su actividad t&#233;cnica bajo su propia identidad verificada.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>Alcance compacto (~1 d&#237;a) sobre el inicio de sesi&#243;n del rol <code>MECANICO</code> en <code>login.html</code>, la validaci&#243;n en <code>UsuarioService.login</code> y la guarda <code>requireAuth(['MECANICO', 'ADMIN'])</code> en <code>dashboard-mecanico.html</code>.</p>
+                    <p>Alcance compacto (~1 d&#237;a) enfocado en el inicio de sesi&#243;n, redirecci&#243;n y protecci&#243;n de permisos del perfil de mec&#225;nico.</p>
                 </div>
             </div>
         </div>
@@ -2311,11 +2311,11 @@
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST:</p>
                 <ul>
                     <li><strong>Independiente (I):</strong> Puede desarrollarse, probarse y desplegarse de forma aut&#243;noma, sin depender de otras historias de usuario. La funcionalidad se apoya en los m&#243;dulos existentes de gesti&#243;n de citas y reparaciones, por lo que no requiere nuevas dependencias funcionales ni bloquea el desarrollo de otros m&#243;dulos como facturaci&#243;n o almac&#233;n.</li>
-                    <li><strong>Negociable (N):</strong> El c&#243;mo desarrollar la historia es negociable entre el equipo y el Product Owner: se puede implementar abriendo un modal pre-rellenado para que la recepcionista confirme la estimaci&#243;n inicial (€) y los d&#237;as previstos antes de guardar, o bien redirigiendo a la pesta&#241;a &quot;Reparaciones y Facturaci&#243;n&quot; con el formulario ya autocompletado.</li>
-                    <li><strong>Valiosa (V):</strong> Aporta valor directo tanto al negocio como al usuario final: para el recepcionista, ahorra tiempo y elimina errores humanos de transcripci&#243;n (el veh&#237;culo, cliente y motivo + observaciones de la cita pasan solos a la aver&#237;a de la reparaci&#243;n); para el cliente, le permite recibir al instante su resguardo con el c&#243;digo localizador de 8 caracteres y su notificaci&#243;n autom&#225;tica de entrada en taller sin esperas.</li>
+                    <li><strong>Negociable (N):</strong> El c&#243;mo desarrollar la historia es negociable entre el equipo y el Product Owner: se puede implementar abriendo una ventana de confirmaci&#243;n pre-rellenada para que recepci&#243;n valide la estimaci&#243;n inicial (€) y los d&#237;as previstos antes de guardar, o bien llevando al formulario de reparaciones con los datos ya autocompletados.</li>
+                    <li><strong>Valiosa (V):</strong> Aporta valor directo tanto al negocio como al usuario final: para el recepcionista, ahorra tiempo y elimina errores humanos de transcripci&#243;n (el veh&#237;culo, cliente y motivo m&#225;s observaciones de la cita pasan autom&#225;ticamente a la aver&#237;a de la reparaci&#243;n); para el cliente, le permite recibir al instante su resguardo con el c&#243;digo localizador de 8 caracteres y su notificaci&#243;n autom&#225;tica de entrada en taller sin esperas.</li>
                     <li><strong>Estimable (E):</strong> El esfuerzo puede estimarse con precisi&#243;n porque afecta a componentes ya conocidos del sistema, utiliza patrones y tecnolog&#237;as ya empleadas en el proyecto y no presenta incertidumbres funcionales ni t&#233;cnicas relevantes.</li>
-                    <li><strong>Peque&#241;a (S):</strong> Abarca un &#250;nico flujo concreto de transici&#243;n (Cita <code>CONFIRMADA</code> → Cita <code>RECEPCIONADA</code> + Reparaci&#243;n <code>PENDIENTE</code>). Se puede completar c&#243;modamente en 1 o 2 d&#237;as de trabajo dentro de un &#250;nico Sprint por una pareja de desarrolladores (1 backend + 1 frontend).</li>
-                    <li><strong>Testeable (T):</strong> Es 100% verificable tanto mediante pruebas unitarias en JUnit 5 + Mockito (comprobar que al recepcionar la cita <code>c.getEstado()</code> pasa a <code>&quot;RECEPCIONADA&quot;</code>, <code>c.getReparacionId()</code> deja de ser <code>null</code> y se crea una <code>Reparacion</code> con localizador de 8 caracteres) como mediante pruebas de aceptaci&#243;n en la interfaz web.</li>
+                    <li><strong>Peque&#241;a (S):</strong> Abarca un &#250;nico flujo concreto de transici&#243;n desde una cita confirmada hasta su recepci&#243;n y apertura de la orden de reparaci&#243;n pendiente, por lo que puede completarse c&#243;modamente en 1 o 2 d&#237;as de trabajo dentro de un &#250;nico Sprint.</li>
+                    <li><strong>Testeable (T):</strong> Es completamente verificable mediante pruebas autom&#225;ticas y de aceptaci&#243;n comprobando que al recepcionar una cita v&#225;lida su estado pasa a recepcionada, queda vinculada a la nueva reparaci&#243;n con su c&#243;digo localizador de 8 caracteres y se rechaza duplicar &#243;rdenes o recepcionar citas canceladas.</li>
                 </ul>
             </div>
             <div class="hu-block">
@@ -2333,11 +2333,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Media</div>
-                    <p>No es un must have porque el taller puede seguir operando manualmente (cambiando el estado de la cita a <code>RECEPCIONADA</code> en la pesta&#241;a Calendario y luego yendo a la pesta&#241;a Reparaciones para crear la orden a mano). Sin embargo, es de prioridad Media porque cierra la brecha entre los dos m&#243;dulos principales de Recepci&#243;n (Calendario de Citas e Historial de Reparaciones); sin esta historia, el m&#243;dulo de Citas Previas queda como una agenda aislada sin conexi&#243;n real con el flujo de trabajo de los mec&#225;nicos.</p>
+                    <p>No es bloqueante para el arranque porque el taller puede operar cambiando manualmente el estado de la cita en el calendario y registrando despu&#233;s la orden de reparaci&#243;n a mano, pero resulta importante porque conecta directamente la agenda de citas previas con el flujo real de trabajo en el taller.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>Es una tarea de baja complejidad y sin incertidumbre t&#233;cnica porque reutiliza componentes ya construidos: la entidad <code>CitaPrevia</code> ya tiene el campo <code>reparacionId</code>, en backend solo requiere <code>POST /api/citas/{id}/recepcionar</code> reutilizando <code>reparacionService.crearReparacion(...)</code>, y en frontend a&#241;adir el bot&#243;n de acci&#243;n en la tabla del calendario de <code>dashboard-recepcionista.html</code>.</p>
+                    <p>Es una tarea acotada y de baja complejidad (~1 d&#237;a) porque reutiliza la informaci&#243;n ya registrada en la cita previa para abrir la orden de trabajo e incorpora una acci&#243;n directa en la vista diaria del calendario de recepci&#243;n.</p>
                 </div>
             </div>
         </div>
@@ -2361,12 +2361,12 @@
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario (INVEST)</div>
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST:</p>
                 <ul>
-                    <li><strong>Independiente (I):</strong> Opera exclusivamente sobre el m&#243;dulo de personal (<code>Usuario</code>, <code>UsuarioService</code>, <code>UsuarioController</code> y la pesta&#241;a Gesti&#243;n de Usuarios en <code>dashboard-admin.html</code>). Puede implementarse y desplegarse sin depender del desarrollo de ninguna otra historia pendiente del inventario o de recepci&#243;n.</li>
-                    <li><strong>Negociable (N):</strong> Los detalles de implementaci&#243;n son flexibles y acordables con el Product Owner; por ejemplo, decidir si la edici&#243;n se realiza mediante una ventana modal o en la propia fila de la tabla, o qu&#233; ocurre con las reparaciones asignadas a un mec&#225;nico cuando se le da de baja (desasignarlas autom&#225;ticamente o bloquear el borrado hasta reasignarlas).</li>
-                    <li><strong>Valiosa (V):</strong> Aporta valor directo a la gesti&#243;n y seguridad del negocio, ya que actualmente cualquier errata al crear un empleado es irreversible desde la aplicaci&#243;n y un exempleado conservar&#237;a acceso indefinido al panel interno del taller.</li>
-                    <li><strong>Estimable (E):</strong> El equipo conoce perfectamente el m&#243;dulo de usuarios y los mecanismos de validaci&#243;n ya utilizados en el sistema, por lo que el esfuerzo puede estimarse con precisi&#243;n y sin incertidumbres significativas. Adem&#225;s, la funcionalidad sigue patrones REST ya implementados en otros m&#243;dulos del proyecto.</li>
-                    <li><strong>Peque&#241;a (S):</strong> Se limita &#250;nicamente a las operaciones de actualizaci&#243;n y borrado sobre una sola tabla (<code>usuarios</code>) y una sola pesta&#241;a del panel de administrador, por lo que puede completarse en pocas horas dentro de un mismo Sprint.</li>
-                    <li><strong>Testeable (T):</strong> Se puede verificar de forma objetiva tanto con pruebas unitarias en JUnit 5 (comprobar actualizaci&#243;n de campos, bloqueo de emails duplicados e impedimento de autoborrado del propio administrador) como desde la interfaz web.</li>
+                    <li><strong>Independiente (I):</strong> Opera exclusivamente sobre la gesti&#243;n de personal del taller, por lo que puede implementarse, probarse y desplegarse de manera aut&#243;noma sin depender del desarrollo de otras historias de inventario, citas o recepci&#243;n.</li>
+                    <li><strong>Negociable (N):</strong> Los detalles de interacci&#243;n son flexibles y acordables con el Product Owner; por ejemplo, decidir si la edici&#243;n se realiza mediante una ventana emergente o en el propio listado, o c&#243;mo gestionar las reparaciones asignadas a un mec&#225;nico cuando se le da de baja (desasignarlas autom&#225;ticamente o exigir reasignarlas antes).</li>
+                    <li><strong>Valiosa (V):</strong> Aporta valor directo a la gesti&#243;n y seguridad del negocio, permitiendo corregir erratas administrativas cometidas durante el alta de un trabajador, actualizar su puesto y revocar de inmediato el acceso a exempleados que ya no formen parte del taller.</li>
+                    <li><strong>Estimable (E):</strong> El equipo conoce perfectamente el m&#243;dulo de usuarios y los mecanismos de validaci&#243;n ya utilizados en el sistema, por lo que el esfuerzo puede estimarse con precisi&#243;n y sin incertidumbres significativas. Adem&#225;s, la funcionalidad sigue patrones ya implementados en otros m&#243;dulos del proyecto.</li>
+                    <li><strong>Peque&#241;a (S):</strong> Se limita &#250;nicamente a las operaciones de modificaci&#243;n y baja dentro del apartado de gesti&#243;n de plantilla del administrador, pudiendo completarse en pocas horas dentro de un mismo Sprint.</li>
+                    <li><strong>Testeable (T):</strong> Se puede verificar de forma objetiva comprobando la actualizaci&#243;n correcta de los datos del empleado, el rechazo de correos electr&#243;nicos duplicados, la desvinculaci&#243;n segura de sus tareas pendientes al darlo de baja y el bloqueo frente al autoborrado del propio administrador en sesi&#243;n.</li>
                 </ul>
             </div>
             <div class="hu-block">
@@ -2384,11 +2384,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Media</div>
-                    <p>El alta y el inicio de sesi&#243;n de empleados ya funcionan, lo que permite operar el taller en el flujo principal, pero esta historia es necesaria para cerrar el ciclo de vida de las cuentas de personal, corregir errores administrativos sin tocar la base de datos MySQL manualmente y garantizar la seguridad revocando accesos antiguos.</p>
+                    <p>El alta y el inicio de sesi&#243;n de empleados ya permiten operar el flujo principal del taller, pero esta historia es necesaria para completar el ciclo de vida de la plantilla, subsanar errores administrativos desde la propia aplicaci&#243;n y garantizar la seguridad revocando accesos antiguos.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>Funcionalidad acotada a una sola entidad (<code>Usuario</code>) sin nuevas tablas SQL: a&#241;adir <code>PUT /api/usuarios/{id}</code> y <code>DELETE /api/usuarios/{id}</code> en <code>UsuarioController</code> / <code>UsuarioService</code> (con validaci&#243;n de email &#250;nico y desvinculaci&#243;n segura de reparaciones) y la columna de acciones con modal de edici&#243;n en <code>dashboard-admin.html</code>.</p>
+                    <p>Funcionalidad acotada (~1 d&#237;a) centrada en incorporar las opciones de edici&#243;n y baja con confirmaci&#243;n en el listado de personal, validando la unicidad del correo y protegiendo la integridad de las &#243;rdenes de trabajo asignadas.</p>
                 </div>
             </div>
         </div>
@@ -2412,12 +2412,12 @@
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario (INVEST)</div>
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST:</p>
                 <ul>
-                    <li><strong>Independiente (I):</strong> Se centra exclusivamente en el m&#243;dulo de almac&#233;n (<code>Material</code>, <code>MaterialService</code>, <code>MaterialController</code> y la pesta&#241;a Inventario en <code>dashboard-admin.html</code>), por lo que puede desarrollarse y probarse de manera aislada sin depender de las historias de usuarios, clientes o citas previas.</li>
-                    <li><strong>Negociable (N):</strong> Se puede consensuar con el Product Owner c&#243;mo gestionar el borrado de una pieza que ya fue empleada en reparaciones hist&#243;ricas (por ejemplo, bloquear su eliminaci&#243;n f&#237;sica si tiene historial en <code>reparacion_materiales</code> o permitir su edici&#243;n sin alterar el importe de las facturas ya cerradas).</li>
-                    <li><strong>Valiosa (V):</strong> Aporta un valor econ&#243;mico directo al taller: actualmente solo se puede cambiar el n&#250;mero de unidades (stock), pero si un proveedor sube el precio de una bater&#237;a o del aceite, el administrador no tiene forma de actualizar su <code>precioUnitario</code> ni de corregir un precio mal introducido al dar de alta el material.</li>
-                    <li><strong>Estimable (E):</strong> El equipo ya tiene implementada toda la l&#243;gica de inventario y tesorer&#237;a en <code>MaterialService</code>. A&#241;adir los m&#233;todos de edici&#243;n de atributos y baja tiene un alcance t&#233;cnico totalmente conocido y predecible.</li>
-                    <li><strong>Peque&#241;a (S):</strong> Solo afecta a una entidad (<code>Material</code>) y ampl&#237;a una tabla que ya existe en el panel de administraci&#243;n, pudiendo completarse en menos de una jornada dentro del Sprint.</li>
-                    <li><strong>Testeable (T):</strong> Es f&#225;cilmente verificable mediante pruebas unitarias en JUnit 5 (comprobar que se rechacen precios negativos o nombres vac&#237;os, que se actualicen los campos y que se proteja la integridad con reparaciones existentes) y desde la tabla de inventario del navegador.</li>
+                    <li><strong>Independiente (I):</strong> Se centra exclusivamente en la gesti&#243;n del cat&#225;logo de almac&#233;n, por lo que puede desarrollarse, probarse y desplegarse de manera aislada sin depender de las historias de personal, clientes o citas previas.</li>
+                    <li><strong>Negociable (N):</strong> Permite consensuar con el Product Owner c&#243;mo tratar la baja de un repuesto que ya fue utilizado en reparaciones anteriores (por ejemplo, impedir su borrado definitivo cuando forma parte del historial de reparaciones para preservar las facturas cerradas, permitiendo en cambio editar sus datos comerciales para futuros trabajos).</li>
+                    <li><strong>Valiosa (V):</strong> Aporta un valor econ&#243;mico y operativo directo al taller: permite actualizar el precio de venta o la descripci&#243;n de las piezas cuando cambian las tarifas de los proveedores, corregir erratas al dar de alta un material y retirar del cat&#225;logo repuestos descatalogados.</li>
+                    <li><strong>Estimable (E):</strong> El equipo ya domina las reglas de negocio del inventario y su relaci&#243;n con la contabilidad del taller, por lo que incorporar la modificaci&#243;n de datos comerciales y la baja controlada tiene un alcance totalmente conocido y predecible.</li>
+                    <li><strong>Peque&#241;a (S):</strong> Ampl&#237;a &#250;nicamente las acciones disponibles sobre el cat&#225;logo existente de repuestos sin alterar otros flujos del taller, pudiendo completarse en menos de una jornada dentro de un mismo Sprint.</li>
+                    <li><strong>Testeable (T):</strong> Es directamente verificable comprobando que se actualizan nombre, descripci&#243;n y precio, que se rechazan nombres vac&#237;os o precios menores o iguales a cero, que editar el precio no genera cargos falsos de compra de stock en caja y que no se permite borrar piezas con historial en reparaciones.</li>
                 </ul>
             </div>
             <div class="hu-block">
@@ -2435,11 +2435,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Media</div>
-                    <p>El taller ya puede dar de alta materiales, ajustar unidades de stock y consumirlos en reparaciones, pero poder actualizar los precios unitarios de los repuestos y corregir descripciones es imprescindible para que los presupuestos y facturas reflejen la realidad econ&#243;mica del taller a lo largo del tiempo.</p>
+                    <p>El taller ya puede registrar materiales, ajustar unidades de existencias y consumirlos en reparaciones, pero actualizar precios unitarios y descripciones es imprescindible para que los presupuestos y facturas reflejen las tarifas reales a lo largo del tiempo.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>No requiere modificar el esquema de la base de datos: a&#241;adir <code>PUT /api/materiales/{id}</code> y <code>DELETE /api/materiales/{id}</code> en <code>MaterialController</code> / <code>MaterialService</code> (validando en <code>ReparacionMaterialRepository.findByMaterialId(id)</code> que no se borren materiales con historial) e incorporar el modal y botones en <code>dashboard-admin.html</code>.</p>
+                    <p>Tarea breve y acotada (~1 d&#237;a) que a&#241;ade la edici&#243;n de datos comerciales y el borrado con control de integridad hist&#243;rica sobre el listado actual del inventario del taller.</p>
                 </div>
             </div>
         </div>
@@ -2463,12 +2463,12 @@
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario (INVEST)</div>
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST:</p>
                 <ul>
-                    <li><strong>Independiente (I):</strong> Act&#250;a sobre las entidades <code>Cliente</code> y <code>Vehiculo</code> y sobre la pesta&#241;a Clientes y Veh&#237;culos de <code>dashboard-recepcionista.html</code> (y <code>dashboard-admin.html</code>). Su desarrollo no depende de las historias de usuarios internos, materiales ni citas previas.</li>
-                    <li><strong>Negociable (N):</strong> Se puede acordar con el Product Owner qu&#233; campos son editables directamente (por ejemplo, si se permite cambiar el propietario asociado a un veh&#237;culo o si el borrado de un veh&#237;culo se bloquea cuando ya tiene &#243;rdenes de reparaci&#243;n hist&#243;ricas asociadas).</li>
-                    <li><strong>Valiosa (V):</strong> Resuelve un problema cotidiano en recepci&#243;n: actualmente, si el recepcionista se equivoca en un d&#237;gito del tel&#233;fono o de la matr&#237;cula al registrar un coche r&#225;pido en mostrador, no puede corregirlo desde la web, lo que impide que el cliente reciba notificaciones o vincule su cuenta por tel&#233;fono.</li>
-                    <li><strong>Estimable (E):</strong> Las validaciones de negocio (unicidad de matr&#237;cula y tel&#233;fono, a&#241;o posterior a 1900 y campos obligatorios) ya est&#225;n programadas en <code>VehiculoService</code> y <code>ClienteService</code>, por lo que el equipo puede estimar con total precisi&#243;n el tiempo necesario para exponer los m&#233;todos de actualizaci&#243;n y borrado.</li>
+                    <li><strong>Independiente (I):</strong> Act&#250;a &#250;nicamente sobre la gesti&#243;n de fichas de clientes y veh&#237;culos en recepci&#243;n, por lo que su desarrollo no depende ni bloquea las historias de personal interno, almac&#233;n de materiales ni agenda de citas.</li>
+                    <li><strong>Negociable (N):</strong> Se puede acordar con el Product Owner qu&#233; campos son editables directamente desde mostrador y c&#243;mo proteger el historial del taller cuando se intenta dar de baja un cliente o un veh&#237;culo que ya cuenta con reparaciones o facturas registradas.</li>
+                    <li><strong>Valiosa (V):</strong> Resuelve un problema cotidiano en la atenci&#243;n presencial: si en recepci&#243;n se comete un error tipogr&#225;fico en el tel&#233;fono, el correo o la matr&#237;cula al dar de alta r&#225;pida un veh&#237;culo, permite subsanarlo al instante para que el cliente reciba sus notificaciones y pueda vincular su cuenta sin incidencias.</li>
+                    <li><strong>Estimable (E):</strong> Las reglas de validaci&#243;n del dominio (unicidad de matr&#237;cula, tel&#233;fono y correo, a&#241;o de fabricaci&#243;n coherente y campos obligatorios) ya son conocidas y est&#225;n definidas en el proyecto, lo que permite estimar con precisi&#243;n el esfuerzo de habilitar la edici&#243;n y la baja.</li>
                     <li><strong>Peque&#241;a (S):</strong> Se limita a operaciones de actualizaci&#243;n y eliminaci&#243;n dentro de una misma secci&#243;n funcional, por lo que puede completarse en un &#250;nico Sprint sin necesidad de dividirse en historias adicionales.</li>
-                    <li><strong>Testeable (T):</strong> Se puede comprobar f&#225;cilmente mediante pruebas unitarias en JUnit 5 (verificar rechazo de matr&#237;cula duplicada al editar, tel&#233;fono ya perteneciente a otro cliente, a&#241;o inv&#225;lido &lt; 1900 y bloqueo de borrado si hay reparaciones activas) y desde la interfaz de recepci&#243;n.</li>
+                    <li><strong>Testeable (T):</strong> Se comprueba de forma clara verificando la actualizaci&#243;n de los datos de contacto, fiscales y del veh&#237;culo, el rechazo de matr&#237;culas o tel&#233;fonos duplicados, el bloqueo de a&#241;os de fabricaci&#243;n inv&#225;lidos y la prohibici&#243;n de eliminar fichas que ya tengan historial de taller asociado.</li>
                 </ul>
             </div>
             <div class="hu-block">
@@ -2486,11 +2486,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Media</div>
-                    <p>El registro inicial de clientes y veh&#237;culos ya es funcional, pero en la operativa real de un taller mec&#225;nico es habitual cometer errores tipogr&#225;ficos al tomar datos en recepci&#243;n o que un cliente cambie de n&#250;mero de tel&#233;fono, por lo que esta historia es clave para garantizar la calidad de los datos sin depender de ediciones manuales en MySQL.</p>
+                    <p>El alta inicial de clientes y veh&#237;culos ya permite operar el taller, pero en el trabajo diario de recepci&#243;n es habitual corregir erratas o actualizar tel&#233;fonos y datos fiscales sin depender de intervenciones manuales externas.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Medio</div>
-                    <p>Abarca dos entidades relacionadas (<code>Cliente</code> y <code>Vehiculo</code>) y sus dos tablas en la interfaz: endpoints <code>PUT</code> y <code>DELETE</code> en <code>ClienteController</code> / <code>ClienteService</code> y <code>VehiculoController</code> / <code>VehiculoService</code> (reutilizando validaciones y protegiendo registros con reparaciones asociadas) m&#225;s botones y dos modales de edici&#243;n en <code>dashboard-recepcionista.html</code>.</p>
+                    <p>Supone un esfuerzo intermedio (2–3 d&#237;as) al abarcar de forma conjunta dos registros relacionados (clientes y veh&#237;culos), sus validaciones cruzadas de unicidad y la protecci&#243;n de integridad frente a reparaciones, citas y facturas existentes.</p>
                 </div>
             </div>
         </div>
@@ -2759,12 +2759,12 @@
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario (INVEST)</div>
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST:</p>
                 <ul>
-                    <li><strong>Independiente (I):</strong> Se desarrolla &#237;ntegramente sobre el perfil del propio cliente (<code>Cliente</code>, <code>ClienteService</code>, <code>ClienteController</code> y <code>dashboard-cliente.html</code>). Los campos <code>dniCif</code> y <code>direccionFiscal</code> ya existen en la tabla <code>clientes</code>, por lo que no depende de cambios en facturaci&#243;n, inventario ni citas previas.</li>
-                    <li><strong>Negociable (N):</strong> Es flexible en cuanto a su dise&#241;o visual y alcance: se puede implementar como una nueva pesta&#241;a &quot;Mi Perfil y Datos Fiscales&quot; o mediante un bot&#243;n &quot;Editar Perfil&quot; en la cabecera de bienvenida de <code>dashboard-cliente.html</code>, y se puede acordar si el cambio de contrase&#241;a se hace en el mismo formulario o en un apartado separado exigiendo la contrase&#241;a actual.</li>
-                    <li><strong>Valiosa (V):</strong> Aporta valor tanto al cliente (autonom&#237;a para gestionar su cuenta, contrase&#241;a y datos de facturaci&#243;n en cualquier momento) como al recepcionista (cuando la reparaci&#243;n termina, los datos fiscales obligatorios para generar la factura oficial ya est&#225;n rellenos y listos, evitando esperas en mostrador).</li>
-                    <li><strong>Estimable (E):</strong> La entidad <code>Cliente</code> ya dispone de todos los atributos necesarios (<code>nombre</code>, <code>telefono</code>, <code>email</code>, <code>password</code>, <code>dniCif</code>, <code>direccionFiscal</code>) y el equipo ya ha implementado validaciones similares en el registro y recuperaci&#243;n de contrase&#241;a, lo que permite estimar el esfuerzo sin incertidumbre.</li>
-                    <li><strong>Peque&#241;a (S):</strong> Consiste &#250;nicamente en a&#241;adir un endpoint de actualizaci&#243;n de perfil y cambio de contrase&#241;a en <code>ClienteController</code> y su formulario correspondiente en <code>dashboard-cliente.html</code>, complet&#225;ndose en pocas horas dentro de un mismo Sprint.</li>
-                    <li><strong>Testeable (T):</strong> Se puede verificar de forma directa con pruebas unitarias en JUnit 5 (comprobar actualizaci&#243;n de datos fiscales, bloqueo si se intenta usar un email/tel&#233;fono de otro cliente y exigencia de la contrase&#241;a actual para cambiar de clave) y probando el formulario en el navegador.</li>
+                    <li><strong>Independiente (I):</strong> Se desarrolla &#237;ntegramente sobre el perfil personal del propio cliente registrado, sin depender de cambios ni bloquear los m&#243;dulos de facturaci&#243;n, inventario, citas previas o trabajo mec&#225;nico.</li>
+                    <li><strong>Negociable (N):</strong> Su dise&#241;o es flexible y negociable con el Product Owner: puede presentarse como una pesta&#241;a espec&#237;fica o mediante un formulario desplegable en el &#225;rea privada del cliente, y acordarse si el cambio de contrase&#241;a se ubica junto a los datos personales o en un bloque independiente exigiendo la clave actual.</li>
+                    <li><strong>Valiosa (V):</strong> Aporta autonom&#237;a directa al cliente para mantener al d&#237;a su tel&#233;fono, correo y contrase&#241;a en cualquier momento, y agiliza el trabajo de recepci&#243;n al dejar precargados por adelantado el DNI/CIF y la direcci&#243;n fiscal necesarios para emitir la factura oficial al recoger el coche.</li>
+                    <li><strong>Estimable (E):</strong> Los datos personales y fiscales del cliente, as&#237; como las reglas de formato, unicidad y seguridad m&#237;nima de contrase&#241;as, ya forman parte del dominio conocido por el equipo, permitiendo estimar la tarea sin incertidumbre.</li>
+                    <li><strong>Peque&#241;a (S):</strong> Se acota exclusivamente a la consulta y actualizaci&#243;n de los propios datos y credenciales desde el &#225;rea privada del cliente, complet&#225;ndose c&#243;modamente en pocas horas dentro de un mismo Sprint.</li>
+                    <li><strong>Testeable (T):</strong> Se verifica de forma directa comprobando el guardado de los datos de contacto y fiscales, el bloqueo ante tel&#233;fonos o correos ya pertenecientes a otro cliente, y la exigencia de introducir la contrase&#241;a actual correcta y cumplir la pol&#237;tica de seguridad antes de cambiar la clave.</li>
                 </ul>
             </div>
             <div class="hu-block">
@@ -2781,11 +2781,11 @@
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Media</div>
-                    <p>El cliente ya puede registrarse, iniciar sesi&#243;n y recuperar su contrase&#241;a por correo si la olvida, pero poder gestionar sus propios datos personales y rellenar su DNI/CIF y direcci&#243;n fiscal desde casa completa la experiencia del &#225;rea privada y agiliza directamente el proceso de facturaci&#243;n en el taller.</p>
+                    <p>El cliente ya puede registrarse, iniciar sesi&#243;n y recuperar su clave olvidada, pero gestionar por s&#237; mismo su perfil y sus datos de facturaci&#243;n completa la experiencia del &#225;rea privada y ahorra esperas en mostrador en el momento del cobro.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Pequeño</div>
-                    <p>No requiere cambios en el modelo de base de datos porque <code>Cliente</code> ya tiene <code>dniCif</code> y <code>direccionFiscal</code>: a&#241;adir <code>PUT /api/clientes/{id}/perfil</code> y <code>PUT /api/clientes/{id}/password</code> en <code>ClienteController</code> / <code>ClienteService</code> con validaciones de unicidad y contrase&#241;a actual, m&#225;s el formulario de perfil en <code>dashboard-cliente.html</code>.</p>
+                    <p>Alcance muy compacto (~1 d&#237;a) centrado en ofrecer el formulario de edici&#243;n de datos personales/fiscales y actualizaci&#243;n segura de contrase&#241;a dentro del panel privado del cliente.</p>
                 </div>
             </div>
         </div>
