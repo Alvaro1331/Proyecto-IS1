@@ -177,6 +177,8 @@
         .badge-tmedia { background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
         .badge-pequeno { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
         .badge-epica { background: #0f172a; color: #ffffff; border: 1px solid #0f172a; }
+        .badge-split { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+        .badge-merged { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
 
         .hu-card {
             border: 1px solid #cbd5e1;
@@ -279,7 +281,7 @@
         <div class="meta-box">
             <strong>Asignatura:</strong> Ingeniería del Software I (Proyecto-IS1) &nbsp;|&nbsp;
             <strong>Documento para:</strong> Revisiones Técnicas Formales (RRTTFF) &nbsp;|&nbsp;
-            <strong>Total HU:</strong> 44 historias
+            <strong>Total HU activas:</strong> 41 HU ejecutables (+ 2 Épicas divididas y 1 HU unificada tras RTF)
         </div>
         <div class="team-list">
             <strong>Equipo de desarrollo:</strong> Marta Barbero Fuentes · Nicolás Rodríguez Torrevejano · Marcos Arévalo Garrido · Marcos Martín Clemente · Álvaro Sánchez Camacho
@@ -288,25 +290,25 @@
 
     <div class="stats-grid">
         <div class="stat-card">
-            <div class="stat-num">44</div>
-            <div class="stat-lbl">Historias de Usuario Totales<br>(42 HU + 2 Épicas #14 y #36)</div>
+            <div class="stat-num">41</div>
+            <div class="stat-lbl">Historias Ejecutables Activas<br>(+ 2 Épicas #14/#36 divididas · #30 unificada en #2)</div>
         </div>
         <div class="stat-card">
-            <div class="stat-num" style="color: #166534;">44 / 0</div>
-            <div class="stat-lbl">Estado en el Proyecto<br>(44 Done · 0 Pendientes)</div>
+            <div class="stat-num" style="color: #166534;">41 / 0</div>
+            <div class="stat-lbl">Estado de las 41 HU Activas<br>(41 Done · 0 Pendientes · Épicas no suman Done)</div>
         </div>
         <div class="stat-card">
-            <div class="stat-num" style="color: #9a3412;">16 / 23 / 5</div>
-            <div class="stat-lbl">Prioridad<br>(16 Alta · 23 Media · 5 Baja)</div>
+            <div class="stat-num" style="color: #9a3412;">13 / 23 / 5</div>
+            <div class="stat-lbl">Prioridad (sobre 41 HU)<br>(13 Alta · 23 Media · 5 Baja)</div>
         </div>
         <div class="stat-card">
-            <div class="stat-num" style="color: #6b21a8;">7 / 19 / 18</div>
-            <div class="stat-lbl">Tamaño<br>(7 Grande · 19 Media · 18 Pequeño)</div>
+            <div class="stat-num" style="color: #6b21a8;">4 / 19 / 18</div>
+            <div class="stat-lbl">Tamaño (sobre 41 HU)<br>(4 Grande · 19 Media · 18 Pequeño)</div>
         </div>
     </div>
 
     <div class="alert alert-info">
-        <strong>Propósito de este documento (RRTTFF):</strong> Recopila en un único documento de consulta rápida las <strong>44 Historias de Usuario</strong> del proyecto <strong>MotorFlow</strong> registradas en el tablero <em>HISTORIAS DE USUARIO</em> de GitHub y en el backlog de seguridad y despliegue, incluyendo para cada una su enunciado, la justificación detallada bajo los seis criterios <strong>INVEST</strong>, sus <strong>Criterios de Aceptación</strong> verificables, su <strong>Prioridad</strong>, su <strong>Tamaño</strong> estimado y su <strong>estado real verificado</strong> frente al código fuente actual.
+        <strong>Propósito de este documento (RRTTFF):</strong> Recopila en un único documento de consulta rápida las <strong>41 Historias de Usuario implementables</strong> del proyecto <strong>MotorFlow</strong> (junto con la trazabilidad de las <strong>2 Épicas desglosadas</strong> <code>HU #14</code> y <code>HU #36</code> —que no computan como historias <code>Done</code> para evitar doble conteo— y de la antigua <code>HU #30</code>, unificada dentro de <code>HU #2</code> tras las RRTTFF), incluyendo para cada historia su enunciado, la justificación detallada bajo los seis criterios <strong>INVEST</strong>, sus <strong>Criterios de Aceptación</strong> verificables, su <strong>Prioridad</strong>, su <strong>Tamaño</strong> estimado y su <strong>estado real verificado</strong> frente al código fuente actual.
     </div>
 
     <h2 class="section-title">1. Marco Metodológico y Criterios de Evaluación</h2>
@@ -317,16 +319,17 @@
         <div class="invest-item"><strong>I — Independiente (Independent):</strong> Cada historia puede desarrollarse y probarse de forma autónoma respecto a las demás, reduciendo dependencias y bloqueos en el sprint.</div>
         <div class="invest-item"><strong>N — Negociable (Negotiable):</strong> Su enunciado define el objetivo funcional, dejando margen al equipo para acordar detalles de diseño o interfaz durante el sprint.</div>
         <div class="invest-item"><strong>V — Valiosa (Valuable):</strong> Aporta un valor claro y directo a los usuarios reales del taller (cliente, recepcionista, mecánico o administrador).</div>
-        <div class="invest-item"><strong>E — Estimable (Estimable):</strong> Su alcance técnico en backend y frontend permite dimensionar el esfuerzo necesario con precisión antes de planificar el sprint.</div>
-        <div class="invest-item"><strong>S — Pequeña (Small):</strong> Está acotada para completarse dentro de un único Sprint de 2 semanas (cuando una historia fue demasiado grande, como las Épicas <code>HU #14</code> y <code>HU #36</code>, se aplicó <em>Splitting</em> en <code>HU #29</code> y <code>HU #30</code>, y en <code>HU #68</code>, <code>HU #69</code>, <code>HU #70</code> y <code>HU #4</code> respectivamente).</div>
+        <div class="invest-item"><strong>E — Estimable (Estimable):</strong> Su alcance funcional conocido por el equipo permite dimensionar el esfuerzo necesario con precisión antes de planificar el sprint.</div>
+        <div class="invest-item"><strong>S — Pequeña (Small):</strong> Está acotada para completarse dentro de un único Sprint de 2 semanas (cuando una historia fue demasiado amplia, como las Épicas <code>HU #14</code> y <code>HU #36</code>, se aplicó <em>Splitting</em> en <code>HU #29</code> y <code>HU #2</code> —que absorbe <code>HU #30</code>—, y en <code>HU #68</code>, <code>HU #69</code>, <code>HU #70</code> y <code>HU #4</code> respectivamente).</div>
         <div class="invest-item"><strong>T — Testeable (Testable):</strong> Dispone de criterios de aceptación concretos en formato condicional (<em>Si... entonces...</em>) comprobables mediante pruebas manuales y unitarias.</div>
     </div>
 
-    <h3 class="subsection-title">Escalas de Prioridad, Tamaño y Estados del Tablero</h3>
+    <h3 class="subsection-title">Escalas de Prioridad, Tamaño (en Tardes/Horas) y Estados del Tablero</h3>
     <ul>
-        <li><strong>Prioridad:</strong> <strong>Alta</strong> (imprescindible para el núcleo operativo y seguridad del taller), <strong>Media</strong> (importante para la gestión diaria y experiencia de usuario, no bloqueante al arranque) y <strong>Baja</strong> (mejora operativa o visual complementaria).</li>
-        <li><strong>Tamaño:</strong> <strong>Pequeño</strong> (~1 día de desarrollo), <strong>Medio</strong> (2–3 días) y <strong>Grande</strong> (+3 días dentro de un mismo sprint).</li>
-        <li><strong>Estado Verificado:</strong> <strong>Done (44 historias)</strong> implementadas y verificadas en el repositorio; <strong>Pendientes / Sin iniciar (0 historias)</strong>.</li>
+        <li><strong>Prioridad:</strong> <strong>Alta</strong> (13 HU — imprescindible para el núcleo operativo y seguridad del taller), <strong>Media</strong> (23 HU — importante para la gestión diaria y experiencia de usuario, no bloqueante al arranque) y <strong>Baja</strong> (5 HU — mejora operativa o visual complementaria).</li>
+        <li><strong>Unidad de estimación y escala de Tamaño:</strong> En el contexto académico del equipo, cada «día» estimado equivale a <strong>1 tarde efectiva de trabajo (~3–4 horas por persona)</strong>. Las historias ejecutables se clasifican con cota superior explícita en: <strong>Pequeño</strong> (~1 tarde, <strong>3–4 h</strong>; 18 HU), <strong>Medio</strong> (2–3 tardes, <strong>6–10 h</strong>; 19 HU) y <strong>Grande</strong> (4–5 tardes, <strong>12–18 h</strong> como máximo dentro de un mismo Sprint de 2 semanas; 4 HU). Todo requisito que supere las 5 tardes se cataloga como <strong>Épica</strong> y se divide obligatoriamente antes de desarrollarse.</li>
+        <li><strong>Estado Verificado y Regla de Conteo (RRTTFF):</strong> <strong>Done (41 historias ejecutables)</strong> implementadas y verificadas en el repositorio; <strong>Pendientes / Sin iniciar (0 historias)</strong>. Las <strong>2 Épicas (<code>HU #14</code> y <code>HU #36</code>)</strong> figuran como <code>Dividida en HUs</code> y la antigua <strong><code>HU #30</code></strong> figura como <code>Unificada en HU #2</code>, quedando excluidas de los contadores de <code>Done</code>, prioridad y tamaño para evitar duplicidades.</li>
+        <li><strong>Diferencia entre la Épica <code>HU #36</code> y la Historia <code>HU #4</code>:</strong> <code>HU #36</code> (<em>Log-In</em>) es la épica paraguas que planteó originalmente el control de acceso transversal para los cuatro perfiles del sistema y que, por su amplitud, se descompuso en cuatro historias independientes por rol (<code>HU #68</code> Administrador, <code>HU #69</code> Recepcionista, <code>HU #70</code> Mecánico y <code>HU #4</code> Cliente). En cambio, <code>HU #4</code> es específicamente la historia ejecutable del <strong>área privada de clientes</strong>, que posee reglas y flujos propios inexistentes en las cuentas internas de plantilla: autorregistro público desde la web, auto-vinculación automática de vehículos previos por teléfono y recuperación autónoma de contraseña olvidada mediante código temporal de 6 dígitos por correo.</li>
     </ul>
 
     <h2 class="section-title">2. Índice Rápido de Historias de Usuario (Resumen RRTTFF)</h2>
@@ -344,7 +347,7 @@
         <tbody>
             <tr>
                 <td><strong>HU #2</strong></td>
-                <td><a href="#hu-2" style="color:#0f172a; text-decoration:none; font-weight:600;">Vista del cliente</a></td>
+                <td><a href="#hu-2" style="color:#0f172a; text-decoration:none; font-weight:600;">Vista y consulta de seguimiento del cliente</a> <small style="color:#64748b;">(Hija de Épica #14 · unifica #30)</small></td>
                 <td>Cliente</td>
                 <td><span class="badge badge-alta">ALTA</span></td>
                 <td><span class="badge badge-grande">GRANDE</span></td>
@@ -434,9 +437,9 @@
                 <td><strong>HU #14</strong></td>
                 <td><a href="#hu-14" style="color:#0f172a; text-decoration:none; font-weight:600;">Actualizaciones en tiempo real</a> <span class="badge badge-epica">ÉPICA</span></td>
                 <td>Sistema (&#201;pica)</td>
-                <td><span class="badge badge-alta">ALTA</span></td>
-                <td><span class="badge badge-grande">GRANDE</span></td>
-                <td><span class="badge badge-done">Done</span></td>
+                <td><span class="badge badge-merged">— (&#201;pica)</span></td>
+                <td><span class="badge badge-merged">— (&#201;pica)</span></td>
+                <td><span class="badge badge-split">Dividida (#29, #2)</span></td>
             </tr>
             <tr>
                 <td><strong>HU #15</strong></td>
@@ -544,19 +547,19 @@
             </tr>
             <tr>
                 <td><strong>HU #29</strong></td>
-                <td><a href="#hu-29" style="color:#0f172a; text-decoration:none; font-weight:600;">Registro de datos y actividad</a></td>
+                <td><a href="#hu-29" style="color:#0f172a; text-decoration:none; font-weight:600;">Registro de datos y actividad</a> <small style="color:#64748b;">(Hija de Épica #14)</small></td>
                 <td>Personal del Taller</td>
                 <td><span class="badge badge-alta">ALTA</span></td>
                 <td><span class="badge badge-grande">GRANDE</span></td>
                 <td><span class="badge badge-done">Done</span></td>
             </tr>
-            <tr>
+            <tr style="opacity: 0.78;">
                 <td><strong>HU #30</strong></td>
-                <td><a href="#hu-30" style="color:#0f172a; text-decoration:none; font-weight:600;">Muestra de datos y actividad</a></td>
+                <td><a href="#hu-30" style="color:#475569; text-decoration:none; font-weight:600;">Muestra de datos y actividad</a> <small style="color:#64748b;">(Absorbida en HU #2 tras RTF)</small></td>
                 <td>Cliente</td>
-                <td><span class="badge badge-alta">ALTA</span></td>
-                <td><span class="badge badge-grande">GRANDE</span></td>
-                <td><span class="badge badge-done">Done</span></td>
+                <td><span class="badge badge-merged">—</span></td>
+                <td><span class="badge badge-merged">—</span></td>
+                <td><span class="badge badge-merged">Unificada en #2</span></td>
             </tr>
             <tr>
                 <td><strong>HU #32</strong></td>
@@ -586,9 +589,9 @@
                 <td><strong>HU #36</strong></td>
                 <td><a href="#hu-36" style="color:#0f172a; text-decoration:none; font-weight:600;">Log-In</a> <span class="badge badge-epica">ÉPICA</span></td>
                 <td>Sistema (&#201;pica)</td>
-                <td><span class="badge badge-alta">ALTA</span></td>
-                <td><span class="badge badge-grande">GRANDE</span></td>
-                <td><span class="badge badge-done">Done</span></td>
+                <td><span class="badge badge-merged">— (&#201;pica)</span></td>
+                <td><span class="badge badge-merged">— (&#201;pica)</span></td>
+                <td><span class="badge badge-split">Dividida (#4, #68-#70)</span></td>
             </tr>
             <tr>
                 <td><strong>HU #68</strong></td>
@@ -703,11 +706,11 @@
 
     <div class="page-break"></div>
 
-    <h2 class="section-title">3. Catálogo Detallado de las 44 Historias de Usuario</h2>
+    <h2 class="section-title">3. Catálogo Detallado de Historias de Usuario (41 HU Activas + Trazabilidad de Épicas y RTF)</h2>
     <div class="hu-card" id="hu-2">
         <div class="hu-header">
             <div class="hu-title-wrap">
-                <span class="hu-id">HU #2</span> Vista del cliente
+                <span class="hu-id">HU #2</span> Vista y consulta de seguimiento del cliente <small style="color:#64748b; font-size:9pt; font-weight:normal;">(Hija de Épica HU #14 · Unifica antigua HU #30 tras RTF)</small>
             </div>
             <div class="hu-badges">
                 
@@ -718,36 +721,38 @@
         </div>
         <div class="hu-body">
             <div class="hu-enunciado">
-                <strong>Historia de Usuario:</strong> Como cliente del taller, quiero consultar en tiempo real el estado actual del servicio de mi(s) veh&#237;culo(s) desde mi panel personal y vincular nuevos c&#243;digos localizadores, para tener visibilidad completa del progreso y planificarme sin necesidad de llamar por tel&#233;fono.
+                <strong>Historia de Usuario:</strong> Como cliente del taller, quiero consultar en tiempo real el avance y estado de la reparaci&#243;n de mi(s) veh&#237;culo(s) tanto mediante mi c&#243;digo localizador sin contrase&#241;a como desde mi panel personal (vinculando nuevos localizadores), para tener visibilidad completa del servicio y planificarme sin necesidad de llamar o desplazarme al taller.
             </div>
             <div class="hu-block">
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
-                <p>Esta historia de usuario cumple &#237;ntegramente con el criterio INVEST:</p>
+                <p>Esta historia de usuario (que integra en una &#250;nica ficha coherente el alcance de la antigua <code>HU #30</code> tras el compromiso acordado en la RTF) cumple &#237;ntegramente con el criterio INVEST:</p>
 <ul>
-<li><strong>Independiente (I):</strong> Solo requiere consultar los datos de las &#243;rdenes de reparaci&#243;n asociadas al cliente sin bloquear otros desarrollos internos del taller.</li>
-<li><strong>Negociable (N):</strong> Permite acordar una interfaz clara con etiquetas de estado por colores, l&#237;nea temporal de avance y vinculaci&#243;n de localizadores sin sobrecomplicar la entrega.</li>
-<li><strong>Valiosa (V):</strong> Elimina gran parte de las llamadas de seguimiento a recepci&#243;n, dando tranquilidad y transparencia directa al cliente.</li>
-<li><strong>Estimable (E):</strong> Tiene un flujo de lectura y vinculaci&#243;n claro, f&#225;cil de dimensionar entre backend y frontend.</li>
-<li><strong>Peque&#241;a (S):</strong> Est&#225; acotada a la vista de seguimiento del cliente para completarse, probarse y desplegarse dentro de un &#250;nico Sprint de 2 semanas.</li>
-<li><strong>Testeable (T):</strong> Es directamente verificable mediante pruebas de interfaz e integraci&#243;n comprobando la carga de veh&#237;culos y estados por cliente.</li>
+<li><strong>Independiente (I):</strong> Se centra exclusivamente en la consulta p&#250;blica y privada que realiza el cliente sobre las &#243;rdenes de reparaci&#243;n existentes, sin bloquear ni interferir con el trabajo interno de mec&#225;nicos, almac&#233;n o contabilidad.</li>
+<li><strong>Negociable (N):</strong> Permite acordar una presentaci&#243;n clara con etiquetas de estado por colores, l&#237;nea temporal de progreso y vinculaci&#243;n de c&#243;digos localizadores, manteniendo ocultas las notas internas o m&#225;rgenes comerciales del taller.</li>
+<li><strong>Valiosa (V):</strong> Elimina llamadas de seguimiento a recepci&#243;n, ofrece transparencia inmediata desde casa y protege la privacidad del propietario al buscar por un c&#243;digo &#250;nico de 8 caracteres en lugar de exponer matr&#237;culas.</li>
+<li><strong>Estimable (E):</strong> Presenta un flujo funcional de consulta r&#225;pida, listado privado y vinculaci&#243;n de localizadores claramente delimitado y dimensionable por el equipo.</li>
+<li><strong>Peque&#241;a (S):</strong> Como historia hija de cliente derivada de la &#201;pica <code>HU #14</code>, queda acotada a la vista de seguimiento y vinculaci&#243;n para completarse dentro de un &#250;nico Sprint de 2 semanas (4–5 tardes).</li>
+<li><strong>Testeable (T):</strong> Es directamente verificable comprobando la consulta r&#225;pida con un localizador v&#225;lido de 8 caracteres, el rechazo controlado ante localizadores inexistentes, la carga de veh&#237;culos en el panel privado y la actualizaci&#243;n inmediata ante cambios de estado en el taller.</li>
 </ul>
 
             </div>
             <div class="hu-block"><div class="hu-section-label">Criterios de Aceptación</div><ol>
-<li>Si inicio sesi&#243;n e introduzco mis datos teniendo uno o varios veh&#237;culos en el taller, entonces veo el listado de mis veh&#237;culos con su c&#243;digo localizador, descripci&#243;n de la aver&#237;a y su estado de reparaci&#243;n actualizado (&quot;PENDIENTE&quot;, &quot;EN_PROCESO&quot;, &quot;FINALIZADA&quot;, &quot;CONFIRMADA&quot; o &quot;ENTREGADA&quot;).</li>
-<li>Si inicio sesi&#243;n y todav&#237;a no tengo ning&#250;n veh&#237;culo en reparaci&#243;n, entonces el sistema me muestra un mensaje indicando que no tengo reparaciones activas en este momento.</li>
-<li>Si introduzco un c&#243;digo localizador v&#225;lido de 8 caracteres en el apartado de vinculaci&#243;n de mi panel, entonces el veh&#237;culo queda asociado a mi cuenta personal para futuras consultas.</li>
-<li>Si introduzco un c&#243;digo localizador inexistente o incorrecto, entonces el sistema me muestra un mensaje de error claro indicando que no se ha encontrado ninguna reparaci&#243;n con ese localizador.</li>
+<li>Si introduzco un c&#243;digo localizador v&#225;lido de 8 caracteres en la pantalla p&#250;blica de consulta r&#225;pida, entonces la web me muestra al instante la marca, modelo y matr&#237;cula de mi veh&#237;culo junto a su estado actual (&quot;PENDIENTE&quot;, &quot;EN_PROCESO&quot;, &quot;FINALIZADA&quot;, &quot;CONFIRMADA&quot; o &quot;ENTREGADA&quot;) sin exigirme iniciar sesi&#243;n.</li>
+<li>Si inicio sesi&#243;n en mi cuenta personal teniendo uno o varios veh&#237;culos en el taller, entonces veo en mi panel privado el listado completo de mis veh&#237;culos con su c&#243;digo localizador, descripci&#243;n de la aver&#237;a, l&#237;nea temporal de progreso y estado actualizado.</li>
+<li>Si inicio sesi&#243;n y todav&#237;a no tengo ning&#250;n veh&#237;culo en reparaci&#243;n, entonces el sistema me muestra un mensaje claro indicando que no tengo reparaciones activas en este momento.</li>
+<li>Si introduzco un c&#243;digo localizador v&#225;lido de 8 caracteres en el apartado de vinculaci&#243;n de mi panel privado, entonces el veh&#237;culo queda asociado permanentemente a mi cuenta personal para futuras consultas.</li>
+<li>Si escribo un c&#243;digo localizador inexistente o incorrecto (tanto en la consulta r&#225;pida como al intentar vincularlo), entonces el sistema muestra un aviso claro indicando que no se ha encontrado ninguna reparaci&#243;n con ese c&#243;digo.</li>
+<li>Si el estado de mi veh&#237;culo se actualiza en el taller, entonces al volver a consultar por localizador o desde mi panel privado veo reflejado de inmediato el nuevo estado alcanzado.</li>
 </ol></div>
 
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Es esencial para descongestionar la atenci&#243;n telef&#243;nica en la recepci&#243;n del taller y mejorar inmediatamente la transparencia y experiencia del cliente.</p>
+                    <p>Es esencial para descongestionar la atenci&#243;n telef&#243;nica en recepci&#243;n y constituye una de las dos ramas fundamentales de valor en que se desglosa la &#233;pica de seguimiento de actividad en tiempo real.</p>
                 </div>
                 <div class="hu-meta-box">
                     <div class="hu-meta-box-title">Tamaño: Grande</div>
-                    <p>Aunque est&#225; perfectamente acotada para completarse dentro de un &#250;nico Sprint (cumpliendo el criterio S), dentro de las tareas del sprint supone un esfuerzo alto (3-4 d&#237;as) al abarcar el dise&#241;o del panel del cliente, la visualizaci&#243;n de estados con l&#237;nea temporal y la vinculaci&#243;n de reparaciones por localizador.</p>
+                    <p>Dentro del Sprint supone un esfuerzo alto pero acotado (4–5 tardes, ~12–16 h) al abarcar la pantalla p&#250;blica de consulta r&#225;pida por localizador (<code>consulta-estado.html</code>), la visualizaci&#243;n detallada con l&#237;nea temporal en el panel privado (<code>dashboard-cliente.html</code>) y la vinculaci&#243;n de reparaciones en el backend.</p>
                 </div>
             </div>
         </div>
@@ -772,7 +777,7 @@
                 <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
                 <p>Esta historia de usuario cumple &#237;ntegramente con el criterio INVEST:</p>
 <ul>
-<li><strong>Independiente (I):</strong> Aunque reacciona a los cambios de estado de la reparaci&#243;n, se ejecuta como un servicio desacoplado de eventos y notificaciones (<code>NotificacionReparacionEvent</code>).</li>
+<li><strong>Independiente (I):</strong> Aunque reacciona a los cambios de estado de la reparaci&#243;n, opera como un mecanismo de avisos desacoplado que no bloquea ni altera el trabajo interno del taller.</li>
 <li><strong>Negociable (N):</strong> Permite acordar los canales de aviso al cliente (bandeja de notificaciones dentro de la aplicaci&#243;n web y/o env&#237;o de correo electr&#243;nico) seg&#250;n el alcance t&#233;cnico del sprint.</li>
 <li><strong>Valiosa (V):</strong> Mantiene informado proactivamente al cliente ante cada avance importante (presupuesto listo, inicio de reparaci&#243;n, veh&#237;culo listo para recoger o entregado), reduciendo la incertidumbre.</li>
 <li><strong>Estimable (E) y Testeable (T):</strong> El disparo de eventos ante cambios de estado y la creaci&#243;n de notificaciones son f&#225;cilmente automatizables y verificables mediante pruebas unitarias y de integraci&#243;n.</li>
@@ -1190,9 +1195,7 @@
             </div>
             <div class="hu-badges">
                 <span class="badge badge-epica">ÉPICA</span>
-                <span class="badge badge-alta">Prioridad: ALTA</span>
-                <span class="badge badge-grande">Tamaño: GRANDE</span>
-                <span class="badge badge-done">Done</span>
+                <span class="badge badge-split">Dividida en HU #29 y HU #2</span>
             </div>
         </div>
         <div class="hu-body">
@@ -1201,23 +1204,23 @@
             </div>
             <div class="hu-block">
                 <div class="hu-section-label">Justificaci&#243;n de Divisi&#243;n (Splitting seg&#250;n criterio INVEST)</div>
-                <p>Esta funcionalidad originalmente abarcaba a todo el taller y a los clientes al mismo tiempo, por lo que no cumpl&#237;a el criterio Peque&#241;a (S - Small) de INVEST al ser demasiado extensa para completarse de una sola vez con garant&#237;as dentro de un &#250;nico Sprint de 2 semanas.</p>
-<p>En lugar de abordar todo el trabajo junto (lo que supondr&#237;a un alto riesgo de bloqueo e incumplimiento en el sprint), se clasifica como una &#201;pica y se descompone en dos Historias de Usuario independientes, peque&#241;as y manejables:</p>
+                <p>Esta funcionalidad originalmente abarcaba a todo el taller y a los clientes al mismo tiempo, por lo que no cumpl&#237;a el criterio Peque&#241;a (S - Small) de INVEST al superar la cota m&#225;xima de 5 tardes para completarse de una sola vez con garant&#237;as dentro de un &#250;nico Sprint de 2 semanas.</p>
+<p>En lugar de abordar todo el trabajo junto ni contabilizar esta &#233;pica como historia <code>Done</code> independiente, se clasifica como una <strong>&#201;pica</strong> y se descompone en dos Historias de Usuario independientes y manejables:</p>
 <ul>
 <li><strong>HU #29 (Registro de datos y actividad):</strong> Enfocada en los paneles internos de trabajo para el personal del taller (recepcionista, mec&#225;nico y administrador).</li>
-<li><strong>HU #30 (Muestra de datos y actividad):</strong> Enfocada en la consulta p&#250;blica por localizador y el seguimiento en el panel privado del cliente.</li>
+<li><strong>HU #2 (Vista y consulta de seguimiento del cliente — unifica antigua HU #30 tras RTF):</strong> Enfocada en la consulta p&#250;blica r&#225;pida por c&#243;digo localizador y el seguimiento/vinculaci&#243;n en el panel privado del cliente.</li>
 </ul>
 
             </div>
             
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Representa el n&#250;cleo de comunicaci&#243;n y trazabilidad en vivo de todo el sistema MotorFlow.</p>
+                    <div class="hu-meta-box-title">Prioridad de la &#201;pica: Alta (no computa por separado)</div>
+                    <p>Representa el n&#250;cleo de comunicaci&#243;n y trazabilidad en vivo de todo el sistema MotorFlow; su prioridad y estado se contabilizan exclusivamente a trav&#233;s de sus historias hijas ejecutables.</p>
                 </div>
                 <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Tamaño: Grande (&#201;pica dividida en HU #29 y HU #30)</div>
-                    <p>Por su alcance global sobre toda la arquitectura (backend y todas las vistas de frontend), se gestiona y estima a trav&#233;s de las historias hijas HU #29 y HU #30.</p>
+                    <div class="hu-meta-box-title">Alcance: &#201;pica dividida en HU #29 y HU #2</div>
+                    <p>Por superar el umbral m&#225;ximo de 5 tardes de trabajo al abarcar todas las vistas de la aplicaci&#243;n, se gestiona, estima y verifica a trav&#233;s de <code>HU #29</code> y <code>HU #2</code> (habiendo absorbido <code>HU #2</code> la antigua <code>HU #30</code> tras las RRTTFF).</p>
                 </div>
             </div>
         </div>
@@ -1907,51 +1910,18 @@
             </div>
         </div>
     </div>
-    <div class="hu-card" id="hu-30">
-        <div class="hu-header">
+    <div class="hu-card" id="hu-30" style="opacity: 0.86; border-style: dashed;">
+        <div class="hu-header" style="background: #f8fafc;">
             <div class="hu-title-wrap">
-                <span class="hu-id">HU #30</span> Muestra de datos y actividad
+                <span class="hu-id">HU #30</span> Muestra de datos y actividad <small style="color:#64748b; font-size:9pt; font-weight:normal;">(Trazabilidad RTF: Unificada dentro de HU #2)</small>
             </div>
             <div class="hu-badges">
-                
-                <span class="badge badge-alta">Prioridad: ALTA</span>
-                <span class="badge badge-grande">Tamaño: GRANDE</span>
-                <span class="badge badge-done">Done</span>
+                <span class="badge badge-merged">Unificada en HU #2 (RTF)</span>
             </div>
         </div>
         <div class="hu-body">
             <div class="hu-enunciado">
-                <strong>Historia de Usuario:</strong> Como cliente del taller, quiero consultar el avance de la reparaci&#243;n de mi veh&#237;culo introduciendo mi c&#243;digo localizador o desde mi cuenta personal, para saber en todo momento qu&#233; le est&#225;n haciendo a mi coche sin tener que llamar o desplazarme al taller.
-            </div>
-            <div class="hu-block">
-                <div class="hu-section-label">Justificaci&#243;n como Historia de Usuario</div>
-                <p>Esta historia cumple con el criterio INVEST de forma sencilla y directa:</p>
-<ul>
-<li><strong>Independiente (I):</strong> Se centra exclusivamente en la parte p&#250;blica y de consulta que ve el cliente. Funciona leyendo la informaci&#243;n que ya existe en el taller, sin entorpecer el trabajo diario de los mec&#225;nicos ni depender de otras pantallas internas.</li>
-<li><strong>Negociable (N):</strong> Podemos pactar entre nosotros qu&#233; datos exactos mostrarle al due&#241;o del coche (por ejemplo, mostrar el estado con etiquetas de colores llamativas como &quot;EN_PROCESO&quot; o &quot;FINALIZADA&quot;, pero manteniendo ocultas las notas internas o los m&#225;rgenes de beneficio del taller).</li>
-<li><strong>Valiosa (V):</strong> Aporta una gran comodidad y tranquilidad al cliente al permitirle ver el progreso desde su casa. Adem&#225;s, protege su privacidad al buscar por un c&#243;digo &#250;nico de 8 caracteres en lugar de por matr&#237;cula, evitando que otras personas puedan ver sus datos.</li>
-<li><strong>Estimable (E):</strong> Es una tarea f&#225;cil de medir y repartir entre nosotros: consiste en dise&#241;ar la pantalla de consulta r&#225;pida por localizador y la zona privada del cliente, mostr&#225;ndole sus coches y estados de forma ordenada.</li>
-<li><strong>Peque&#241;a (S):</strong> Tiene un alcance manejable que se puede completar y probar dentro de un &#250;nico sprint de dos semanas, ya que solo consulta y muestra datos en pantalla y permite vincular c&#243;digos localizadores, sin modificar inventarios ni finanzas del taller.</li>
-<li><strong>Testeable (T):</strong> Es muy f&#225;cil de comprobar durante las pruebas: introducimos un c&#243;digo localizador de 8 caracteres de prueba para ver si la web muestra el coche y el color de estado correspondiente, y probamos a iniciar sesi&#243;n como cliente para verificar que aparecen sus veh&#237;culos guardados.</li>
-</ul>
-
-            </div>
-            <div class="hu-block"><div class="hu-section-label">Criterios de Aceptación</div><ol>
-<li>Si introduzco un c&#243;digo localizador v&#225;lido de 8 caracteres en la pantalla de consulta r&#225;pida, entonces la web me muestra al momento la marca, modelo y matr&#237;cula de mi coche junto a una etiqueta de color con su estado actual (por ejemplo: &quot;PENDIENTE&quot;, &quot;EN_PROCESO&quot;, &quot;FINALIZADA&quot;, &quot;CONFIRMADA&quot; o &quot;ENTREGADA&quot;) sin pedirme ninguna contrase&#241;a.</li>
-<li>Si escribo un c&#243;digo localizador que no existe o me equivoco en alg&#250;n car&#225;cter, entonces la web me muestra un aviso claro en pantalla indicando que no se ha encontrado ning&#250;n veh&#237;culo con ese c&#243;digo para que pueda corregirlo.</li>
-<li>Si inicio sesi&#243;n con mi cuenta personal de cliente, entonces en mi panel privado veo autom&#225;ticamente la lista de todos mis veh&#237;culos registrados con sus reparaciones activas, el desglose de estado y un apartado para vincular nuevos c&#243;digos localizadores a mi perfil.</li>
-<li>Si el estado de mi veh&#237;culo se actualiza en el taller (por ejemplo, cuando pasa a estar listo para recoger), entonces al consultar de nuevo con mi localizador o desde mi cuenta veo reflejado inmediatamente el nuevo estado alcanzado incluyendo autom&#225;ticamente tanto reparaciones previas como cualquier nueva orden que el taller abra para mis veh&#237;culos.</li>
-</ol></div>
-
-            <div class="hu-meta-grid">
-                <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Es una de las funcionalidades principales de valor para el cliente final y una de las dos partes fundamentales en las que se desglosa la &#233;pica de consulta de actividad en tiempo real.</p>
-                </div>
-                <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Tamaño: Grande</div>
-                    <p>Dentro del sprint supone un esfuerzo amplio (3-4 d&#237;as) ya que abarca tanto la p&#225;gina p&#250;blica de consulta r&#225;pida por localizador (<code>consulta-estado.html</code>) como la visualizaci&#243;n detallada en el panel privado del cliente (<code>dashboard-cliente.html</code>) y su conexi&#243;n con el backend.</p>
-                </div>
+                <strong>Nota de Trazabilidad (Acuerdo de Revisi&#243;n T&#233;cnica Formal &mdash; 27/11/2026):</strong> Esta historia recog&#237;a originalmente la consulta del avance de reparaci&#243;n por c&#243;digo localizador y desde el panel personal del cliente como desglose de la &#201;pica <code>HU #14</code>. Durante la primera RTF recibida se detect&#243; solapamiento funcional directo con <strong><code>HU #2</code> (<em>Vista y consulta de seguimiento del cliente</em>)</strong>. En cumplimiento del acuerdo firmado, todo su alcance funcional y sus criterios de aceptaci&#243;n se han <strong>integrado &#237;ntegramente dentro de <code>HU #2</code></strong>, retirando <code>HU #30</code> del c&#243;mputo de historias activas (<code>Done</code>, prioridad y tama&#241;o) para eliminar cualquier duplicidad manteniendo la trazabilidad hist&#243;rica del Product Backlog.
             </div>
         </div>
     </div>
@@ -2110,9 +2080,7 @@
             </div>
             <div class="hu-badges">
                 <span class="badge badge-epica">ÉPICA</span>
-                <span class="badge badge-alta">Prioridad: ALTA</span>
-                <span class="badge badge-grande">Tamaño: GRANDE</span>
-                <span class="badge badge-done">Done</span>
+                <span class="badge badge-split">Dividida en #4, #68, #69 y #70</span>
             </div>
         </div>
         <div class="hu-body">
@@ -2120,25 +2088,25 @@
                 <strong>Historia de Usuario:</strong> [&#201;PICA] Como usuario del taller (administrador, recepcionista, mec&#225;nico o cliente), quiero iniciar sesi&#243;n con mis credenciales, para acceder a mi panel correspondiente y gestionar las tareas o consultar los veh&#237;culos seg&#250;n mis permisos.
             </div>
             <div class="hu-block">
-                <div class="hu-section-label">Justificaci&#243;n de Divisi&#243;n (Splitting seg&#250;n criterio INVEST)</div>
-                <p>Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (administrador, recepcionista, mec&#225;nico y cliente) bajo una &#250;nica historia de tama&#241;o grande, incumpliendo el criterio <strong>Peque&#241;a (S - Small)</strong> de INVEST al mezclar actores con endpoints de autenticaci&#243;n distintos (<code>/api/usuarios/login</code> frente a <code>/api/clientes/login</code>), flujos de recuperaci&#243;n propios y guardas de acceso diferenciadas por rol.</p>
-<p>Para garantizar historias peque&#241;as, independientes y verificables por perfil, se clasifica la <code>HU #36</code> como <strong>&#201;pica</strong> y se descompone en <strong>4 Historias de Usuario hijas</strong> (una por cada rol del taller):</p>
+                <div class="hu-section-label">Justificaci&#243;n de Divisi&#243;n (Splitting seg&#250;n criterio INVEST y diferencia con HU #4)</div>
+                <p>Esta funcionalidad originalmente agrupaba a los cuatro perfiles del sistema (administrador, recepcionista, mec&#225;nico y cliente) bajo una &#250;nica historia de gran tama&#241;o, incumpliendo el criterio <strong>Peque&#241;a (S - Small)</strong> de INVEST al mezclar actores con necesidades distintas (acceso corporativo interno frente al portal p&#250;blico de clientes con autorregistro y recuperaci&#243;n de clave) y permisos diferenciados por puesto.</p>
+<p>En cumplimiento de los acuerdos de las RRTTFF, <code>HU #36</code> no se contabiliza como historia <code>Done</code> independiente, sino que act&#250;a como <strong>&#201;pica</strong> desglosada en <strong>4 Historias de Usuario hijas</strong> (una por rol), diferenci&#225;ndose claramente de <code>HU #4</code> (que cubre en exclusiva el ciclo de cuenta, registro, vinculaci&#243;n autom&#225;tica y recuperaci&#243;n de clave del cliente):</p>
 <ul>
-<li><strong>HU #68 (Inicio de sesi&#243;n de administrador):</strong> Acceso del perfil <code>ADMIN</code> desde la pesta&#241;a <em>Personal del Taller</em> hacia <code>dashboard-admin.html</code> con guarda exclusiva <code>requireAuth(['ADMIN'])</code>.</li>
-<li><strong>HU #69 (Inicio de sesi&#243;n de recepcionista):</strong> Acceso del perfil <code>RECEPCIONISTA</code> desde la pesta&#241;a <em>Personal del Taller</em> hacia <code>dashboard-recepcionista.html</code> con guarda <code>requireAuth(['RECEPCIONISTA', 'ADMIN'])</code> y bloqueo de vistas administrativas y mec&#225;nicas.</li>
-<li><strong>HU #70 (Inicio de sesi&#243;n de mec&#225;nico):</strong> Acceso del perfil <code>MECANICO</code> desde la pesta&#241;a <em>Personal del Taller</em> hacia <code>dashboard-mecanico.html</code> con guarda <code>requireAuth(['MECANICO', 'ADMIN'])</code> y bloqueo de vistas administrativas y de recepci&#243;n.</li>
-<li><strong>HU #4 (Inicio de sesi&#243;n de clientes):</strong> Registro, acceso (por correo o tel&#233;fono), recuperaci&#243;n de contrase&#241;a con c&#243;digo de 6 d&#237;gitos y aislamiento privado del perfil <code>CLIENTE</code> desde la pesta&#241;a <em>&#193;rea Clientes</em> hacia <code>dashboard-cliente.html</code>.</li>
+<li><strong>HU #68 (Inicio de sesi&#243;n de administrador):</strong> Autenticaci&#243;n del responsable del taller y protecci&#243;n exclusiva de su panel de gesti&#243;n global.</li>
+<li><strong>HU #69 (Inicio de sesi&#243;n de recepcionista):</strong> Autenticaci&#243;n del puesto de recepci&#243;n y aislamiento de su espacio de atenci&#243;n al p&#250;blico y facturaci&#243;n.</li>
+<li><strong>HU #70 (Inicio de sesi&#243;n de mec&#225;nico):</strong> Autenticaci&#243;n del operario t&#233;cnico y acceso restringido a sus &#243;rdenes asignadas, tiempos e incidencias.</li>
+<li><strong>HU #4 (Inicio de sesi&#243;n de clientes):</strong> Autorregistro web, acceso por correo o tel&#233;fono, auto-vinculaci&#243;n inicial, recuperaci&#243;n de contrase&#241;a con c&#243;digo de 6 d&#237;gitos y aislamiento privado del cliente.</li>
 </ul>
 
             </div>
             
             <div class="hu-meta-grid">
                 <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Prioridad: Alta</div>
-                    <p>Es imprescindible para el arranque seguro del sistema; sin esta puerta de acceso y control de roles no es posible separar las vistas por puestos de trabajo ni proteger la informaci&#243;n del taller y de los clientes.</p>
+                    <div class="hu-meta-box-title">Prioridad de la &#201;pica: Alta (no computa por separado)</div>
+                    <p>Es imprescindible para separar las vistas por puestos de trabajo y proteger la informaci&#243;n del taller y de los clientes; su prioridad y estado se contabilizan en sus cuatro historias hijas.</p>
                 </div>
                 <div class="hu-meta-box">
-                    <div class="hu-meta-box-title">Tamaño: Grande (&#201;pica dividida en HU #68, HU #69, HU #70 y HU #4)</div>
+                    <div class="hu-meta-box-title">Alcance: &#201;pica dividida en HU #68, HU #69, HU #70 y HU #4</div>
                     <p>Por abarcar la pantalla unificada de acceso (<code>login.html</code>), la autenticaci&#243;n en el servidor y las guardas de seguridad por rol de los cuatro perfiles del sistema, se gestiona, estima y verifica mediante sus cuatro historias hijas independientes.</p>
                 </div>
             </div>
@@ -2613,9 +2581,9 @@
                 <p>Esta historia cumple &#237;ntegramente con el criterio INVEST adaptado a nuestro proyecto:</p>
 <ul>
 <li><strong>Independiente (I):</strong> Se centra exclusivamente en la capa de protecci&#243;n, validaci&#243;n y verificaci&#243;n de contrase&#241;as en el servidor. Puede desarrollarse y probarse de forma aut&#243;noma sobre el sistema de cuentas ya existente sin alterar los flujos de reparaciones, citas, inventario ni facturaci&#243;n.</li>
-<li><strong>Negociable (N):</strong> Permite acordar con el equipo el algoritmo concreto de hash (por ejemplo, BCryptPasswordEncoder), el factor de coste y las reglas exactas de complejidad m&#237;nima de las contrase&#241;as (longitud m&#237;nima, combinaci&#243;n de letras y n&#250;meros, etc.).</li>
+<li><strong>Negociable (N):</strong> Permite acordar con el equipo el est&#225;ndar criptogr&#225;fico irreversible con semilla &#250;nica por usuario, el factor de coste y las reglas exactas de complejidad m&#237;nima de las contrase&#241;as (longitud m&#237;nima, combinaci&#243;n de letras y n&#250;meros, etc.).</li>
 <li><strong>Valiosa (V):</strong> Elimina una vulnerabilidad cr&#237;tica de seguridad: protege los datos personales de clientes y empleados, evita que nadie (ni siquiera con acceso directo a la base de datos o a los logs) pueda leer las contrase&#241;as reales y alinea la aplicaci&#243;n con buenas pr&#225;cticas de protecci&#243;n de datos.</li>
-<li><strong>Estimable (E):</strong> Tiene un alcance t&#233;cnico claro y f&#225;cil de medir en el backend: incorporar un codificador BCrypt, aplicarlo en los puntos donde se guarda o verifica una contrase&#241;a (registro, alta de empleados, login, recuperaci&#243;n de contrase&#241;a y confirmaci&#243;n de presupuestos) y validar la robustez m&#237;nima al crear o cambiar clave.</li>
+<li><strong>Estimable (E):</strong> Tiene un alcance funcional claro y f&#225;cil de dimensionar: aplicar cifrado irreversible en todos los flujos donde se crea, cambia o verifica una contrase&#241;a (registro, alta de empleados, inicio de sesi&#243;n, recuperaci&#243;n de clave y confirmaci&#243;n de presupuestos) junto con la validaci&#243;n de fortaleza m&#237;nima.</li>
 <li><strong>Peque&#241;a (S):</strong> Est&#225; bien acotada para completarse, migrarse y probarse en 2–3 d&#237;as dentro de un &#250;nico Sprint, sin introducir sistemas complejos como OAuth2, autenticaci&#243;n en dos pasos (2FA) ni gesti&#243;n avanzada de certificados.</li>
 <li><strong>Testeable (T):</strong> Es directamente verificable mediante pruebas unitarias y de integraci&#243;n comprobando que el valor persistido en base de datos nunca coincide con la contrase&#241;a en texto plano, que dos contrase&#241;as iguales generan hashes distintos (gracias al salt), que el login y la aceptaci&#243;n de presupuestos siguen funcionando correctamente y que se rechazan contrase&#241;as d&#233;biles.</li>
 </ul>
