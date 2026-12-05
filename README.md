@@ -109,7 +109,7 @@ El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas
 
 A lo largo de las iteraciones se han incorporado módulos clave para cubrir el flujo completo de un taller real:
 
-1. **Módulo de Citas Previas y Calendario de Capacidad (`CitaPreviaService`):** Sistema de reserva con control de aforo (máximo 8 vehículos diarios y 2 por franja horaria), respetando fines de semana y festivos oficiales.
+1. **Módulo de Citas Previas y Calendario de Capacidad (`CitaPreviaService`):** Sistema de reserva con control de aforo (máximo 8 vehículos diarios y 2 por franja horaria), respetando los días de apertura configurables por el administrador, festivos oficiales y cierres puntuales.
 2. **Sistema de Presupuestos Formales y Facturación Real:** El cliente cuenta con un presupuesto detallado que debe aceptar antes de que el mecánico consuma piezas; tras finalizar, se genera automáticamente la factura con mano de obra real, materiales, margen de beneficio e IVA.
 3. **Módulo de Incidencias con Fotos:** El mecánico puede reportar incidencias durante la reparación adjuntando explicaciones y fotografías (hasta 10 MB) que el cliente visualiza en su seguimiento web.
 4. **Notificaciones Automáticas:** Avisos automáticos al cliente informándole de los cambios de estado de su vehículo (inicio de trabajo, presupuesto disponible, listo para recoger, etc.).
@@ -187,7 +187,7 @@ Pantallas y archivos principales:
 La aplicación cuenta con interfaces adaptadas a las necesidades de cada tipo de usuario:
 
 #### 1. Si eres Cliente del Taller:
-- **Pedir Cita Previa:** Desde la página de inicio o el formulario de citas puedes seleccionar el día y la hora que prefieras. El sistema muestra las plazas disponibles en tiempo real (máximo 2 coches por hora y 8 al día) y bloquea fines de semana y festivos oficiales.
+- **Pedir Cita Previa:** Desde la página de inicio o el formulario de citas puedes seleccionar el día y la hora que prefieras. El sistema muestra las plazas disponibles en tiempo real (máximo 2 coches por hora y 8 al día) y bloquea automáticamente los días cerrados según el calendario configurado del taller (días no laborables, festivos nacionales si aplica o cierres puntuales).
 - **Consultar tu coche sin registrarte (Por Localizador):** Si dejaste el coche en el taller y te dieron tu resguardo con un código localizador de 8 caracteres (ej. `Y6NDCVRP`), puedes entrar en *Consulta de Estado*, introducir el código y ver en qué fase está tu vehículo, los días estimados restantes y las fotos de las incidencias que suba el mecánico.
 - **Crear una cuenta personal:** En la pestaña *Área Clientes* de la página de inicio de sesión puedes registrarte con tu correo. Desde tu panel personal podrás:
   - Ver todos los coches asociados a tu teléfono y tus notificaciones.
