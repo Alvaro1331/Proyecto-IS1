@@ -57,6 +57,9 @@ public class CitaPreviaService {
     @Autowired(required = false)
     private ReparacionService reparacionService;
 
+    @Autowired(required = false)
+    private ConfiguracionTallerService configuracionTallerService;
+
     public boolean esFinDeSemana(LocalDate fecha) {
         DayOfWeek dow = fecha.getDayOfWeek();
         return dow == DayOfWeek.SATURDAY || dow == DayOfWeek.SUNDAY;
@@ -66,8 +69,29 @@ public class CitaPreviaService {
         return FESTIVOS_NACIONALES.contains(MonthDay.from(fecha));
     }
 
+    public boolean esDiaSemanaAbierto(LocalDate fecha) {
+        if (configuracionTallerService != null) {
+            return configuracionTallerService.obtenerDiasApertura().contains(fecha.getDayOfWeek());
+        }
+        return !esFinDeSemana(fecha);
+    }
+
+    public boolean esDiaCerradoEspecial(LocalDate fecha) {
+        if (configuracionTallerService != null) {
+            return configuracionTallerService.obtenerDiasCerradosEspeciales().contains(fecha);
+        }
+        return false;
+    }
+
+    public boolean esFestivoAplicable(LocalDate fecha) {
+        if (configuracionTallerService != null && !configuracionTallerService.isCerrarFestivosNacionales()) {
+            return false;
+        }
+        return esFestivo(fecha);
+    }
+
     public boolean esDiaLaborable(LocalDate fecha) {
-        return !esFinDeSemana(fecha) && !esFestivo(fecha);
+        return esDiaSemanaAbierto(fecha) && !esFestivoAplicable(fecha) && !esDiaCerradoEspecial(fecha);
     }
 
     /**
@@ -80,13 +104,15 @@ public class CitaPreviaService {
         res.put("capacidadMaximaFranja", CAPACIDAD_MAXIMA_FRANJA);
 
         boolean pasada = fecha.isBefore(LocalDate.now());
-        boolean finSemana = esFinDeSemana(fecha);
-        boolean festivo = esFestivo(fecha);
-        boolean habilitado = !pasada && !finSemana && !festivo;
+        boolean diaSemanaCerrado = !esDiaSemanaAbierto(fecha);
+        boolean festivo = esFestivoAplicable(fecha);
+        boolean cerradoEspecial = esDiaCerradoEspecial(fecha);
+        boolean habilitado = !pasada && !diaSemanaCerrado && !festivo && !cerradoEspecial;
 
         String motivoBloqueo = null;
         if (pasada) motivoBloqueo = "No se pueden agendar citas en fechas pasadas.";
-        else if (finSemana) motivoBloqueo = "El taller permanece cerrado los fines de semana (sábados y domingos).";
+        else if (cerradoEspecial) motivoBloqueo = "El taller permanece cerrado en esta fecha (cierre programado / vacaciones).";
+        else if (diaSemanaCerrado) motivoBloqueo = "El taller permanece cerrado este día de la semana según el calendario de apertura.";
         else if (festivo) motivoBloqueo = "El día seleccionado es festivo oficial.";
 
         List<CitaPrevia> citasDia = citaRepository.findByFechaOrderByFranjaHorariaAsc(fecha);
@@ -125,7 +151,8 @@ public class CitaPreviaService {
         }
 
         res.put("habilitado", habilitado && !diaCompleto);
-        res.put("esLaborable", !finSemana && !festivo);
+        res.put("esLaborable", !diaSemanaCerrado && !festivo && !cerradoEspecial);
+        res.put("esCerradoEspecial", cerradoEspecial);
         res.put("motivoBloqueo", motivoBloqueo);
         res.put("ocupadasDia", ocupadasDia);
         res.put("plazasLibresDia", Math.max(0, CAPACIDAD_MAXIMA_DIARIA - ocupadasDia));
@@ -204,11 +231,14 @@ public class CitaPreviaService {
             }
         }
 
-        // Validación de días laborables
-        if (esFinDeSemana(fecha)) {
-            throw new IllegalArgumentException("No se pueden agendar citas en fines de semana (sábados ni domingos).");
+        // Validación de días laborables según calendario de apertura del taller
+        if (esDiaCerradoEspecial(fecha)) {
+            throw new IllegalArgumentException("El taller permanece cerrado en la fecha seleccionada (cierre programado / vacaciones).");
         }
-        if (esFestivo(fecha)) {
+        if (!esDiaSemanaAbierto(fecha)) {
+            throw new IllegalArgumentException("El taller permanece cerrado este día de la semana.");
+        }
+        if (esFestivoAplicable(fecha)) {
             throw new IllegalArgumentException("No se pueden agendar citas en días festivos.");
         }
 
@@ -369,7 +399,8 @@ public class CitaPreviaService {
             infoDia.put("fecha", key);
             infoDia.put("esLaborable", laborable);
             infoDia.put("esFinDeSemana", esFinDeSemana(cursor));
-            infoDia.put("esFestivo", esFestivo(cursor));
+            infoDia.put("esFestivo", esFestivoAplicable(cursor));
+            infoDia.put("esCerradoEspecial", esDiaCerradoEspecial(cursor));
             infoDia.put("ocupadas", ocupadas);
             infoDia.put("capacidadMaxima", CAPACIDAD_MAXIMA_DIARIA);
             infoDia.put("porcentaje", Math.min(100, Math.round((ocupadas * 100.0f) / CAPACIDAD_MAXIMA_DIARIA)));

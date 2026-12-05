@@ -87,7 +87,7 @@ Para garantizar la compatibilidad entre todos los integrantes del equipo y evita
 
 ### Suite Completa de Pruebas Unitarias y Seguridad (JUnit 5 + Mockito)
 
-El sistema dispone de una suite integral de **84 pruebas unitarias automatizadas** (ordenadas correlativamente por Historia de Usuario) que garantizan el correcto funcionamiento y la seguridad del taller:
+El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas** (ordenadas correlativamente por Historia de Usuario) que garantizan el correcto funcionamiento y la seguridad del taller:
 
 - **Ubicación del código de pruebas:** [`backend/src/test/java/com/taller/PruebasUnitariasTest.java`](backend/src/test/java/com/taller/PruebasUnitariasTest.java)
 - **Módulos probados:**
@@ -95,10 +95,10 @@ El sistema dispone de una suite integral de **84 pruebas unitarias automatizadas
   - **Ciberseguridad y Control de Acceso (RBAC, BCrypt y Tokens — HU #64 y #65):** Cifrado irreversible de contraseñas con BCrypt, política de fortaleza mínima, validación de sesiones/tokens Bearer con `@RequiereRol`, bloqueo a mecánicos/recepcionistas/clientes fuera de sus permisos y protección antifraude en recuperación de contraseñas.
   - **Máquina de Estados de Reparación:** Validación estricta del ciclo de vida (`PENDIENTE` ➔ `EN_PROCESO` ➔ `FINALIZADA` ➔ `CONFIRMADA` ➔ `ENTREGADA` y `CANCELADA`), prohibiendo saltos ilegales, retrocesos o ediciones sobre reparaciones ya concluidas o entregadas.
   - **Almacén, Vehículos, CRUDs y Persistencia Cloud (HU #58–#63, #66 y #67):** Validación de stock negativo o insuficiente, bloqueo de consumo de piezas sin presupuesto aceptado, matrículas duplicadas o vacías, edición/baja protegida de entidades y persistencia binaria de fotografías de incidencias en base de datos para despliegues en Azure.
-  - **Gestión de Citas Previas:** Detección de fines de semana, festivos oficiales nacionales y cálculo de días hábiles.
+  - **Gestión de Citas Previas y Calendario Configurable:** Detección de fines de semana, festivos oficiales nacionales, días de apertura semanal configurables por el administrador y fechas de cierre puntual (vacaciones/puentes).
   - **Priorización, Cola Cronológica, Temporizador y Supervisión (HU #7, #8, #19, #20, #21):** Ordenación dinámica de reparaciones por categoría, cola cronológica de espera `PENDIENTE`, ciclo Iniciar/Pausar/Terminar con bloqueo de tareas simultáneas, supervisión RBAC de tiempos por mecánico e historial técnico de solo lectura.
 - **Cómo ejecutar las pruebas:**
-  - **Desde IntelliJ IDEA:** Clic derecho sobre `PruebasUnitariasTest.java` y seleccionar *Run 'PruebasUnitariasTest'* (o atajo `Mayús+F10`). Se mostrarán los **84 checks verdes**.
+  - **Desde IntelliJ IDEA:** Clic derecho sobre `PruebasUnitariasTest.java` y seleccionar *Run 'PruebasUnitariasTest'* (o atajo `Mayús+F10`). Se mostrarán los **86 checks verdes**.
   - **Desde consola (Maven):** Situarse en la carpeta `backend/` y ejecutar:
     ```powershell
     .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
@@ -123,7 +123,7 @@ Además del código fuente, el repositorio y GitHub centralizan toda la document
 - **[Tablero Kanban en GitHub Projects](https://github.com/users/Alvaro1331/projects/2):** Seguimiento visual del estado de todas las Historias de Usuario e Issues.
 - **[`Historias_de_usuario/`](Historias_de_usuario/):** Catálogo completo de historias de usuario bajo criterios INVEST en HTML y PDF ([`DOCUMENTO_HISTORIAS_DE_USUARIO.html`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.html) y [`DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)).
 - **[`Gestión_de_riesgos/`](Gesti%C3%B3n_de_riesgos/):** Matriz completa de análisis de riesgos y plan RSGR ([`ANALISIS_DE_RIESGOS.xlsx`](Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx), [`GESTION_DE_RIESGOS_RELEVANTES.docx`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.docx) y [`GESTION_DE_RIESGOS_RELEVANTES.pdf`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)).
-- **[`Pruebas_unitarias/`](Pruebas_unitarias/):** Informe técnico de cambios y las 84 pruebas unitarias ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas_unitarias/CODIGO_PRUEBAS_UNITARIAS.txt)).
+- **[`Pruebas_unitarias/`](Pruebas_unitarias/):** Informe técnico de cambios y las 86 pruebas unitarias ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas_unitarias/CODIGO_PRUEBAS_UNITARIAS.txt)).
 - **[`Revisiones/`](Revisiones/):** Actas oficiales de las Revisiones Técnicas Formales realizadas ([`Revisadores/`](Revisiones/Revisadores/)) y recibidas ([`Revisados/`](Revisiones/Revisados/)).
 - **Memoria Final del Proyecto:** *(Disponible en la Release definitiva `v1.0.0` de GitHub junto con el documento unificado de entrega final).*
 

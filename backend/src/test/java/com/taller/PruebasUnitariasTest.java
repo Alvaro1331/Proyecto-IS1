@@ -2826,4 +2826,71 @@ public class PruebasUnitariasTest {
         verify(resourceRegistry, times(1)).addResourceHandler("/**");
     }
 
+    @Test
+    @DisplayName("Prueba 85: ConfiguracionTallerService actualiza y valida días de apertura, cierres puntuales y festivos")
+    void test85_ConfiguracionTallerCalendarioAperturaYCierres() {
+        ConfiguracionTallerRepository repo = mock(ConfiguracionTallerRepository.class);
+        ConfiguracionTaller existente = new ConfiguracionTaller(15.0, 35.0, 2000.0);
+        when(repo.findAll()).thenReturn(List.of(existente));
+        when(repo.save(any(ConfiguracionTaller.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        ConfiguracionTallerService service = new ConfiguracionTallerService();
+        ReflectionTestUtils.setField(service, "configuracionRepository", repo);
+
+        // Actualizar días de apertura (incluyendo sábado), fechas cerradas desordenadas y festivos en false
+        ConfiguracionTaller actualizada = service.actualizarConfiguracionCompleta(
+                null, null, null,
+                List.of("Sábado", "lunes", "MIERCOLES"),
+                List.of("2027-08-20", "2027-08-15", "2027-08-15"),
+                false
+        );
+
+        assertEquals("LUNES,MIERCOLES,SABADO", actualizada.getDiasApertura());
+        assertEquals("2027-08-15,2027-08-20", actualizada.getDiasCerradosEspeciales());
+        assertFalse(actualizada.getCerrarFestivosNacionales());
+
+        // Validaciones de error: sin días de apertura, día inválido y fecha inválida
+        assertThrows(IllegalArgumentException.class, () ->
+                service.actualizarConfiguracionCompleta(null, null, null, List.of(), null, null));
+        assertThrows(IllegalArgumentException.class, () ->
+                service.actualizarConfiguracionCompleta(null, null, null, List.of("LUNES", "NOEXISTE"), null, null));
+        assertThrows(IllegalArgumentException.class, () ->
+                service.actualizarConfiguracionCompleta(null, null, null, null, List.of("2027-99-99"), null));
+    }
+
+    @Test
+    @DisplayName("Prueba 86: CitaPreviaService aplica el calendario configurable de apertura y cierres puntuales")
+    void test86_CitaPreviaServiceRespetaCalendarioConfigurable() {
+        ConfiguracionTallerRepository cfgRepo = mock(ConfiguracionTallerRepository.class);
+        ConfiguracionTaller cfg = new ConfiguracionTaller(15.0, 35.0, 2000.0);
+        cfg.setDiasApertura("LUNES,MARTES,JUEVES,VIERNES,SABADO"); // Miércoles cerrado, Sábado abierto
+        cfg.setDiasCerradosEspeciales("2027-03-18"); // Jueves cerrado por vacaciones
+        cfg.setCerrarFestivosNacionales(false); // Abre en festivos nacionales
+        when(cfgRepo.findAll()).thenReturn(List.of(cfg));
+
+        ConfiguracionTallerService cfgService = new ConfiguracionTallerService();
+        ReflectionTestUtils.setField(cfgService, "configuracionRepository", cfgRepo);
+
+        CitaPreviaRepository citaRepo = mock(CitaPreviaRepository.class);
+        when(citaRepo.findByFechaOrderByFranjaHorariaAsc(any(LocalDate.class))).thenReturn(List.of());
+
+        CitaPreviaService citaService = new CitaPreviaService();
+        ReflectionTestUtils.setField(citaService, "citaRepository", citaRepo);
+        ReflectionTestUtils.setField(citaService, "configuracionTallerService", cfgService);
+
+        LocalDate sabado = LocalDate.of(2027, 3, 20);     // Sábado -> abierto
+        LocalDate miercoles = LocalDate.of(2027, 3, 17);  // Miércoles -> cerrado por día de semana
+        LocalDate cierrePuntual = LocalDate.of(2027, 3, 18); // Jueves -> cerrado puntual
+        LocalDate festivoNacional = LocalDate.of(2027, 5, 1); // Sábado 1 de mayo -> abierto al desactivar festivos
+
+        assertTrue(citaService.esDiaLaborable(sabado), "El sábado debe estar abierto según configuración");
+        assertFalse(citaService.esDiaLaborable(miercoles), "El miércoles debe estar cerrado según configuración");
+        assertFalse(citaService.esDiaLaborable(cierrePuntual), "La fecha de cierre puntual debe estar bloqueada");
+        assertTrue(citaService.esDiaLaborable(festivoNacional), "El festivo nacional debe estar abierto si cerrarFestivosNacionales=false");
+
+        Map<String, Object> dispCierre = citaService.obtenerDisponibilidadDia(cierrePuntual);
+        assertEquals(false, dispCierre.get("habilitado"));
+        assertEquals(true, dispCierre.get("esCerradoEspecial"));
+    }
+
 }

@@ -149,12 +149,12 @@
         <div class="meta-box">
             <strong>Proyecto:</strong> Ingeniería de Software 1 (Proyecto-IS1) &nbsp;|&nbsp; 
             <strong>Fecha:</strong> Noviembre 2026 &nbsp;|&nbsp; 
-            <strong>Estado:</strong> 100% Operativo y Verificado (84 Pruebas Implementadas)
+            <strong>Estado:</strong> 100% Operativo y Verificado (86 Pruebas Implementadas)
         </div>
     </div>
 
     <div class="alert alert-success">
-        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo y la suite de <strong>84 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost y Configuración Global CORS y Recursos Estáticos)</strong> se encuentran completamente configurados.
+        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo y la suite de <strong>86 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost, Configuración Global CORS y Recursos Estáticos y Calendario Configurable de Días de Apertura y Cierres del Taller)</strong> se encuentran completamente configurados.
     </div>
 
     <h2 class="section-title">1. Diagnóstico y Corrección en IntelliJ IDEA</h2>
@@ -328,7 +328,7 @@
 
     <div class="page-break"></div>
 
-    <h2 class="section-title">5. Catálogo Completo de las 84 Pruebas Unitarias Implementadas</h2>
+    <h2 class="section-title">5. Catálogo Completo de las 86 Pruebas Unitarias Implementadas</h2>
     <p>
         La suite se localiza en <code>backend/src/test/java/com/taller/PruebasUnitariasTest.java</code> y cubre la totalidad de la lógica funcional, contable, de gestión y de seguridad del taller:
     </p>
@@ -859,6 +859,18 @@
                 <td><strong>CONFIGURACIÓN GLOBAL CORS Y RECURSOS ESTÁTICOS:</strong> Verifica mediante Mockito que <code>WebConfig</code> registra correctamente el mapeo CORS global (<code>/**</code>) con <code>allowedOriginPatterns("*")</code>, métodos <code>GET/POST/PUT/DELETE/PATCH/OPTIONS</code>, cabeceras permitidas y <code>allowCredentials(true)</code>; que redirige la raíz <code>/</code> a <code>/index.html</code>; y que registra los manejadores de recursos para <code>/uploads/**</code> y <code>/**</code> apuntando al directorio <code>frontend</code> y al classpath.</td>
                 <td><code>verify(corsReg).addMapping("/**")</code><br><code>verify(corsReg).allowedOriginPatterns("*")</code><br><code>verify(corsReg).allowCredentials(true)</code><br><code>verify(viewReg).addViewController("/")</code><br><code>verify(resReg).addResourceHandler("/uploads/**")</code></td>
             </tr>
+            <tr>
+                <td><strong>85</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracionCompleta()</code></td>
+                <td><strong>CALENDARIO CONFIGURABLE DE APERTURA Y CIERRES DEL TALLER:</strong> Verifica que <code>ConfiguracionTallerService</code> normaliza y ordena los días de apertura semanal (ej. incluir sábados), elimina duplicados y ordena cronológicamente las fechas de cierre puntual (<code>diasCerradosEspeciales</code>), actualiza <code>cerrarFestivosNacionales</code>, y rechaza listas vacías, nombres de día inválidos o fechas con formato incorrecto.</td>
+                <td><code>assertEquals("LUNES,MIERCOLES,SABADO", ...)</code><br><code>assertEquals("2027-08-15,2027-08-20", ...)</code><br><code>assertThrows(IllegalArgumentException.class, ...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>86</strong></td>
+                <td><code>CitaPreviaService</code><br><code>esDiaLaborable()</code><br><code>obtenerDisponibilidadDia()</code></td>
+                <td><strong>INTEGRACIÓN DE CITAS PREVIAS CON DÍAS DE APERTURA Y CIERRES PUNTUALES:</strong> Comprueba que <code>CitaPreviaService</code> respeta la configuración dinámica del taller: permite agendar en sábado si se habilita en <code>diasApertura</code>, bloquea un día entre semana desactivado (miércoles), bloquea fechas en <code>diasCerradosEspeciales</code> marcando <code>esCerradoEspecial=true</code> y permite abrir en festivos nacionales cuando <code>cerrarFestivosNacionales=false</code>.</td>
+                <td><code>assertTrue(esDiaLaborable(sabado))</code><br><code>assertFalse(esDiaLaborable(miercoles))</code><br><code>assertFalse(esDiaLaborable(cierrePuntual))</code><br><code>assertEquals(true, dispCierre.get("esCerradoEspecial"))</code></td>
+            </tr>
         </tbody>
     </table>
 
@@ -871,23 +883,23 @@
         <li>En la vista de proyecto lateral, despliega la ruta: <code>backend &gt; src &gt; test &gt; java &gt; com.taller</code>.</li>
         <li>Haz clic derecho sobre el archivo <strong><code>PruebasUnitariasTest.java</code></strong>.</li>
         <li>Selecciona la opción <strong>Run 'PruebasUnitariasTest'</strong> (o atajo de teclado Mayús+F10 / Ctrl+Shift+F10).</li>
-        <li>En el panel inferior de IntelliJ se mostrarán los <strong>84 tests con el check verde de aprobación</strong>.</li>
+        <li>En el panel inferior de IntelliJ se mostrarán los <strong>86 tests con el check verde de aprobación</strong>.</li>
     </ol>
 
     <h3 class="subsection-title">B. Ejecución por consola con Maven:</h3>
     <p>Desde una terminal de PowerShell en la carpeta <code>backend</code>, ejecuta el comando de pruebas:</p>
     <div class="code-block">.\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest</div>
 
-    <h3 class="subsection-title">Salida esperada en consola (suite completa de 84 pruebas):</h3>
+    <h3 class="subsection-title">Salida esperada en consola (suite completa de 86 pruebas):</h3>
     <div class="code-block">[INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 84, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 84, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
@@ -904,9 +916,9 @@
     <div class="alert alert-info">
         <strong>Archivos entregables disponibles en la carpeta <code>Pruebas_unitarias/</code>:</strong>
         <ul>
-            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico completo con la suite de 84 pruebas y módulo de seguridad.</li>
+            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico completo con la suite de 86 pruebas y módulo de seguridad.</li>
             <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.html</code>: Versión interactiva para navegador.</li>
-            <li><code>CODIGO_PRUEBAS_UNITARIAS.txt</code>: Archivo de texto con el código Java íntegro de las 84 pruebas unitarias listo para copiar.</li>
+            <li><code>CODIGO_PRUEBAS_UNITARIAS.txt</code>: Archivo de texto con el código Java íntegro de las 86 pruebas unitarias listo para copiar.</li>
         </ul>
     </div>
 
