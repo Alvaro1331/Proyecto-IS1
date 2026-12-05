@@ -2,6 +2,7 @@ package com.taller.controllers;
 
 import com.taller.dtos.VehiculoRequestDTO;
 import com.taller.dtos.VehiculoResponseDTO;
+import com.taller.security.RequiereRol;
 import com.taller.services.VehiculoService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,7 @@ public class VehiculoController {
     @Autowired
     private VehiculoService vehiculoService;
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PostMapping
     public ResponseEntity<?> registrarVehiculo(@Valid @RequestBody VehiculoRequestDTO dto) {
         try {
@@ -43,11 +45,13 @@ public class VehiculoController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping
     public ResponseEntity<List<VehiculoResponseDTO>> obtenerTodos() {
         return ResponseEntity.ok(vehiculoService.obtenerTodos());
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO", "CLIENTE"})
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
         try {
@@ -57,6 +61,7 @@ public class VehiculoController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping("/matricula/{matricula}")
     public ResponseEntity<?> obtenerPorMatricula(@PathVariable String matricula) {
         try {
@@ -70,6 +75,7 @@ public class VehiculoController {
      * HU #61: Actualiza matrícula, marca, modelo y año de un vehículo registrado.
      * PUT /api/vehiculos/{id}
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarVehiculo(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -90,6 +96,7 @@ public class VehiculoController {
      * HU #61: Elimina un vehículo si no tiene historial de reparaciones ni citas asociadas.
      * DELETE /api/vehiculos/{id}
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarVehiculo(@PathVariable Long id) {
         try {

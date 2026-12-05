@@ -2,6 +2,7 @@ package com.taller.controllers;
 
 import com.taller.dtos.UsuarioRequestDTO;
 import com.taller.dtos.UsuarioResponseDTO;
+import com.taller.security.RequiereRol;
 import com.taller.services.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +36,7 @@ public class UsuarioController {
     @Autowired
     private com.taller.security.TokenSessionService tokenSessionService;
 
+    @RequiereRol({"ADMIN"})
     @PostMapping
     public ResponseEntity<?> crearUsuario(@Valid @RequestBody UsuarioRequestDTO dto) {
         try {
@@ -45,11 +47,13 @@ public class UsuarioController {
         }
     }
 
+    @RequiereRol({"ADMIN"})
     @GetMapping
     public ResponseEntity<List<UsuarioResponseDTO>> obtenerTodos() {
         return ResponseEntity.ok(usuarioService.obtenerTodos());
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
         try {
@@ -59,6 +63,7 @@ public class UsuarioController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping("/rol/{rol}")
     public ResponseEntity<?> obtenerPorRol(@PathVariable String rol) {
         try {
@@ -95,6 +100,7 @@ public class UsuarioController {
      * HU #59: Actualiza datos personales, rol y (opcionalmente) contraseña de un empleado.
      * PUT /api/usuarios/{id}
      */
+    @RequiereRol({"ADMIN"})
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarUsuario(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -121,6 +127,7 @@ public class UsuarioController {
      * HU #59: Elimina un empleado del taller protegiendo contra autoborrado del admin.
      * DELETE /api/usuarios/{id}?adminActualId=1
      */
+    @RequiereRol({"ADMIN"})
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarUsuario(@PathVariable Long id,
                                              @RequestParam(required = false) Long adminActualId) {

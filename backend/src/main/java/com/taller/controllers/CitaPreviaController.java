@@ -5,6 +5,7 @@ import com.taller.models.Reparacion;
 import com.taller.models.Vehiculo;
 import com.taller.repositories.ClienteRepository;
 import com.taller.repositories.VehiculoRepository;
+import com.taller.security.RequiereRol;
 import com.taller.services.CitaPreviaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -50,6 +51,7 @@ public class CitaPreviaController {
      * Obtiene la vista de calendario del taller (mensual, semanal o diaria) con indicadores de ocupación.
      * GET /api/citas/calendario?desde=2026-11-01&hasta=2026-11-30&estado=TODOS
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping("/calendario")
     public ResponseEntity<?> obtenerCalendario(
             @RequestParam(required = false) String desde,
@@ -68,6 +70,7 @@ public class CitaPreviaController {
      * Obtiene las citas previas de un cliente concreto.
      * GET /api/citas/cliente/{clienteId}
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @GetMapping("/cliente/{clienteId}")
     public ResponseEntity<?> obtenerCitasPorCliente(@PathVariable Long clienteId) {
         try {
@@ -81,6 +84,7 @@ public class CitaPreviaController {
      * Devuelve todos los vehículos asociados a un cliente (tanto por propiedad directa como por reparaciones vinculadas)
      * para poblar el selector de "Solicitar Cita Previa".
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @GetMapping("/cliente/{clienteId}/vehiculos")
     public ResponseEntity<?> obtenerVehiculosCliente(@PathVariable Long clienteId) {
         Optional<Cliente> opt = clienteRepository.findById(clienteId);
@@ -169,6 +173,7 @@ public class CitaPreviaController {
      * Cambia el estado de una cita (PENDIENTE, CONFIRMADA, RECEPCIONADA, CANCELADA).
      * PUT /api/citas/{id}/estado
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @PutMapping("/{id}/estado")
     public ResponseEntity<?> cambiarEstado(@PathVariable Long id, @RequestBody Map<String, String> body) {
         try {
@@ -185,6 +190,7 @@ public class CitaPreviaController {
      * HU #58: Recepciona una cita previa y abre automáticamente la orden de reparación vinculada.
      * POST /api/citas/{id}/recepcionar
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PostMapping("/{id}/recepcionar")
     public ResponseEntity<?> recepcionarCita(@PathVariable Long id,
                                              @RequestBody(required = false) Map<String, Object> body) {

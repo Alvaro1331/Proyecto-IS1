@@ -4,6 +4,7 @@ import com.taller.dtos.ClienteLoginDTO;
 import com.taller.dtos.ClienteRegistroDTO;
 import com.taller.models.Cliente;
 import com.taller.repositories.ClienteRepository;
+import com.taller.security.RequiereRol;
 import com.taller.services.ClienteService;
 import com.taller.services.RecuperacionPasswordService;
 import jakarta.validation.Valid;
@@ -12,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -50,12 +52,13 @@ public class ClienteController {
     @Autowired
     private com.taller.security.TokenSessionService tokenSessionService;
 
-    @com.taller.security.RequiereRol({"ADMIN", "RECEPCIONISTA"})
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping
     public ResponseEntity<List<Cliente>> obtenerTodos() {
         return ResponseEntity.ok(clienteRepository.findAll());
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "CLIENTE"})
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
         return clienteRepository.findById(id)
@@ -64,6 +67,7 @@ public class ClienteController {
                         Map.of("error", "No se encontró el cliente con ID: " + id)));
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping("/telefono/{telefono}")
     public ResponseEntity<?> obtenerPorTelefono(@PathVariable String telefono) {
         return clienteRepository.findByTelefono(telefono)
@@ -82,7 +86,7 @@ public class ClienteController {
         try {
             Map<String, Object> respuesta = clienteService.registrarCliente(
                     dto.getNombre(), dto.getTelefono(), dto.getEmail(), dto.getPassword());
-            return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
+            return ResponseEntity.status(HttpStatus.CREATED).body(conTokenCliente(respuesta));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
@@ -97,15 +101,19 @@ public class ClienteController {
         try {
             Map<String, Object> respuesta = clienteService.loginCliente(
                     dto.getEmailOrTelefono(), dto.getPassword());
-            Long clienteId = respuesta.get("id") != null ? Long.valueOf(respuesta.get("id").toString()) : null;
-            String email = respuesta.get("email") != null ? respuesta.get("email").toString() : "";
-            String token = tokenSessionService.crearSesion(clienteId, email, "CLIENTE");
-            java.util.Map<String, Object> respuestaConToken = new java.util.HashMap<>(respuesta);
-            respuestaConToken.put("token", token);
-            return ResponseEntity.ok(respuestaConToken);
+            return ResponseEntity.ok(conTokenCliente(respuesta));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
         }
+    }
+
+    private Map<String, Object> conTokenCliente(Map<String, Object> respuesta) {
+        Long clienteId = respuesta.get("id") != null ? Long.valueOf(respuesta.get("id").toString()) : null;
+        String email = respuesta.get("email") != null ? respuesta.get("email").toString() : "";
+        String token = tokenSessionService.crearSesion(clienteId, email, "CLIENTE");
+        Map<String, Object> respuestaConToken = new HashMap<>(respuesta);
+        respuestaConToken.put("token", token);
+        return respuestaConToken;
     }
 
     /**
@@ -165,6 +173,7 @@ public class ClienteController {
      * Ejemplo: POST /api/clientes/5/vincular
      * Body: { "localizador": "A3F7K9X2" }
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @PostMapping("/{id}/vincular")
     public ResponseEntity<?> vincularLocalizador(@PathVariable Long id, @RequestBody Map<String, String> body) {
         try {
@@ -183,6 +192,7 @@ public class ClienteController {
      * Devuelve todas las reparaciones vinculadas a la cuenta de un cliente.
      * GET /api/clientes/5/mis-reparaciones
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @GetMapping("/{id}/mis-reparaciones")
     public ResponseEntity<?> obtenerMisReparaciones(@PathVariable Long id) {
         try {
@@ -196,6 +206,7 @@ public class ClienteController {
      * HU #61: Actualiza datos de contacto y fiscales de un cliente desde recepción/admin.
      * PUT /api/clientes/{id}
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarCliente(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -214,6 +225,7 @@ public class ClienteController {
      * HU #61: Elimina un cliente si no tiene historial de reparaciones, citas ni vehículos asociados.
      * DELETE /api/clientes/{id}
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarCliente(@PathVariable Long id) {
         try {
@@ -229,6 +241,7 @@ public class ClienteController {
      * HU #67: Permite al cliente editar su propio perfil (contacto y datos fiscales).
      * PUT /api/clientes/{id}/perfil
      */
+    @RequiereRol({"CLIENTE", "ADMIN"})
     @PutMapping("/{id}/perfil")
     public ResponseEntity<?> actualizarPerfil(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -247,6 +260,7 @@ public class ClienteController {
      * HU #67: Permite al cliente cambiar su contraseña verificando la contraseña actual.
      * PUT /api/clientes/{id}/password
      */
+    @RequiereRol({"CLIENTE", "ADMIN"})
     @PutMapping("/{id}/password")
     public ResponseEntity<?> cambiarPassword(@PathVariable Long id, @RequestBody Map<String, String> body) {
         try {

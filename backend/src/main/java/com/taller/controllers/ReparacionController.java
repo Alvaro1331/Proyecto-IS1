@@ -3,6 +3,7 @@ package com.taller.controllers;
 import com.taller.dtos.ReparacionRequestDTO;
 import com.taller.dtos.ReparacionResponseDTO;
 import com.taller.models.IncidenciaReparacion;
+import com.taller.security.RequiereRol;
 import com.taller.services.ReparacionService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,7 @@ public class ReparacionController {
     @Autowired
     private ReparacionService reparacionService;
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PostMapping
     public ResponseEntity<?> crearReparacion(@Valid @RequestBody ReparacionRequestDTO dto) {
         try {
@@ -39,6 +41,7 @@ public class ReparacionController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping
     public ResponseEntity<List<ReparacionResponseDTO>> obtenerTodas(
             @RequestParam(value = "orden", required = false) String orden) {
@@ -50,6 +53,7 @@ public class ReparacionController {
      * ordenados automáticamente desde el que lleva más tiempo en el taller al más reciente.
      * GET /api/reparaciones/registro-cronologico
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping("/registro-cronologico")
     public ResponseEntity<List<ReparacionResponseDTO>> obtenerRegistroCronologicoEspera() {
         return ResponseEntity.ok(reparacionService.obtenerRegistroCronologicoEspera());
@@ -59,6 +63,7 @@ public class ReparacionController {
      * HU #20: Supervisión del tiempo invertido por cada mecánico (protegido para rol ADMIN).
      * GET /api/reparaciones/supervision-tiempos?mecanicoId=...&periodo=TODOS&rol=ADMIN
      */
+    @RequiereRol({"ADMIN"})
     @GetMapping("/supervision-tiempos")
     public ResponseEntity<?> obtenerSupervisionTiempos(
             @RequestParam(value = "mecanicoId", required = false) Long mecanicoId,
@@ -77,6 +82,7 @@ public class ReparacionController {
      * Devuelve el resumen financiero de la Cuenta General del Taller.
      * GET /api/reparaciones/cuenta-taller
      */
+    @RequiereRol({"ADMIN"})
     @GetMapping("/cuenta-taller")
     public ResponseEntity<Map<String, Object>> obtenerCuentaTaller() {
         return ResponseEntity.ok(reparacionService.obtenerCuentaTaller());
@@ -86,6 +92,7 @@ public class ReparacionController {
      * Devuelve el historial detallado de gastos de Tesorería (compras de stock y uso de materiales).
      * GET /api/reparaciones/gastos
      */
+    @RequiereRol({"ADMIN"})
     @GetMapping("/gastos")
     public ResponseEntity<List<Map<String, Object>>> obtenerHistorialGastos() {
         return ResponseEntity.ok(reparacionService.obtenerHistorialGastos());
@@ -96,7 +103,7 @@ public class ReparacionController {
      * reembolsando el importe a la caja del taller y revirtiendo las unidades de stock.
      * DELETE /api/reparaciones/gastos/{gastoId}
      */
-    @com.taller.security.RequiereRol({"ADMIN"})
+    @RequiereRol({"ADMIN"})
     @DeleteMapping("/gastos/{gastoId}")
     public ResponseEntity<?> eliminarGastoTesoreria(@PathVariable String gastoId) {
         try {
@@ -110,12 +117,14 @@ public class ReparacionController {
      * Buscador de historial de precios de reparaciones pasadas similares para orientar a Recepción.
      * GET /api/reparaciones/historial-precios?query=...
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @GetMapping("/historial-precios")
     public ResponseEntity<List<Map<String, Object>>> buscarHistorialPrecios(
             @RequestParam(value = "query", required = false, defaultValue = "") String query) {
         return ResponseEntity.ok(reparacionService.buscarHistorialPrecios(query));
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO", "CLIENTE"})
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
         try {
@@ -134,6 +143,7 @@ public class ReparacionController {
         }
     }
 
+    @RequiereRol({"ADMIN"})
     @PutMapping("/{id}/asignar/{mecanicoId}")
     public ResponseEntity<?> asignarMecanico(@PathVariable Long id, @PathVariable Long mecanicoId) {
         try {
@@ -144,6 +154,7 @@ public class ReparacionController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @PutMapping("/{id}/estado")
     public ResponseEntity<?> actualizarEstado(@PathVariable Long id, @RequestBody Map<String, String> body) {
         try {
@@ -162,6 +173,7 @@ public class ReparacionController {
      * Actualiza la estimación inicial orientativa de una reparación.
      * PUT /api/reparaciones/{id}/presupuesto
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PutMapping("/{id}/presupuesto")
     public ResponseEntity<?> actualizarPresupuesto(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -184,6 +196,7 @@ public class ReparacionController {
      * El mecánico actualiza las horas reales de mano de obra dedicadas a la reparación.
      * PUT /api/reparaciones/{id}/horas-trabajo  con body { "horas": 3.5 }
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PutMapping("/{id}/horas-trabajo")
     public ResponseEntity<?> actualizarHorasTrabajo(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -205,6 +218,7 @@ public class ReparacionController {
      * El mecánico o recepcionista modifica los días estimados de la reparación.
      * PUT /api/reparaciones/{id}/dias-estimados  con body { "dias": 5 }
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @PutMapping("/{id}/dias-estimados")
     public ResponseEntity<?> actualizarDiasEstimados(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -226,6 +240,7 @@ public class ReparacionController {
      * Registra una incidencia con foto opcional subida por el mecánico (Multipart).
      * POST /api/reparaciones/{id}/incidencias
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PostMapping(value = "/{id}/incidencias", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> registrarIncidenciaMultipart(
             @PathVariable Long id,
@@ -243,6 +258,7 @@ public class ReparacionController {
     /**
      * Variante JSON para registrar una incidencia sin foto.
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PostMapping(value = "/{id}/incidencias", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> registrarIncidenciaJson(
             @PathVariable Long id,
@@ -263,6 +279,7 @@ public class ReparacionController {
      * Obtiene todas las incidencias y fotos de una reparación en orden cronológico.
      * GET /api/reparaciones/{id}/incidencias
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO", "CLIENTE"})
     @GetMapping("/{id}/incidencias")
     public ResponseEntity<?> obtenerIncidencias(@PathVariable Long id) {
         try {
@@ -301,6 +318,7 @@ public class ReparacionController {
      * Elimina únicamente la foto subida de una incidencia (manteniendo el texto de la incidencia).
      * DELETE /api/reparaciones/{id}/incidencias/{incidenciaId}/foto
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @DeleteMapping("/{id}/incidencias/{incidenciaId}/foto")
     public ResponseEntity<?> eliminarFotoIncidencia(@PathVariable Long id, @PathVariable Long incidenciaId) {
         try {
@@ -314,6 +332,7 @@ public class ReparacionController {
      * Elimina por completo una incidencia (y su foto asociada si la tiene).
      * DELETE /api/reparaciones/{id}/incidencias/{incidenciaId}
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @DeleteMapping("/{id}/incidencias/{incidenciaId}")
     public ResponseEntity<?> eliminarIncidencia(@PathVariable Long id, @PathVariable Long incidenciaId) {
         try {
@@ -327,6 +346,7 @@ public class ReparacionController {
      * Recepción formaliza (o actualiza) la Factura oficial de una reparación.
      * POST /api/reparaciones/{id}/factura
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PostMapping("/{id}/factura")
     public ResponseEntity<?> generarFactura(
             @PathVariable Long id,
@@ -361,6 +381,7 @@ public class ReparacionController {
      * Obtiene la Factura emitida de una reparación.
      * GET /api/reparaciones/{id}/factura
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @GetMapping("/{id}/factura")
     public ResponseEntity<?> obtenerFactura(@PathVariable Long id) {
         try {
@@ -375,6 +396,7 @@ public class ReparacionController {
      * tras realizar el diagnóstico técnico, dejándolo en estado PENDIENTE_ACEPTACION.
      * POST /api/reparaciones/{id}/presupuesto-formal
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @PostMapping("/{id}/presupuesto-formal")
     @SuppressWarnings("unchecked")
     public ResponseEntity<?> guardarPresupuestoFormal(
@@ -398,6 +420,7 @@ public class ReparacionController {
      * Obtiene el Presupuesto Desglosado de una reparación.
      * GET /api/reparaciones/{id}/presupuesto-formal
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO", "CLIENTE"})
     @GetMapping("/{id}/presupuesto-formal")
     public ResponseEntity<?> obtenerPresupuestoFormal(@PathVariable Long id) {
         try {
@@ -412,6 +435,7 @@ public class ReparacionController {
      * introduciendo obligatoriamente su contraseña de cuenta.
      * POST /api/reparaciones/{id}/presupuesto-formal/responder
      */
+    @RequiereRol({"CLIENTE", "ADMIN"})
     @PostMapping("/{id}/presupuesto-formal/responder")
     public ResponseEntity<?> responderPresupuestoFormal(
             @PathVariable Long id,
@@ -436,6 +460,7 @@ public class ReparacionController {
      * presencial/telefónico de un presupuesto cuando el cliente no tiene cuenta web.
      * POST /api/reparaciones/{id}/presupuesto-formal/responder-presencial
      */
+    @RequiereRol({"ADMIN", "RECEPCIONISTA"})
     @PostMapping("/{id}/presupuesto-formal/responder-presencial")
     public ResponseEntity<?> responderPresupuestoFormalPresencial(
             @PathVariable Long id,
@@ -462,6 +487,7 @@ public class ReparacionController {
      * y retira el vehículo sin reparar de la lista activa del taller.
      * POST /api/reparaciones/{id}/cancelar
      */
+    @RequiereRol({"CLIENTE", "ADMIN", "RECEPCIONISTA"})
     @PostMapping("/{id}/cancelar")
     public ResponseEntity<?> cancelarReparacionPorRechazo(
             @PathVariable Long id,
@@ -484,6 +510,7 @@ public class ReparacionController {
      * HU #19: Inicia el temporizador de mano de obra de una reparación EN_PROCESO.
      * POST /api/reparaciones/{id}/temporizador/iniciar
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PostMapping("/{id}/temporizador/iniciar")
     public ResponseEntity<?> iniciarTemporizador(
             @PathVariable Long id,
@@ -503,6 +530,7 @@ public class ReparacionController {
      * HU #19: Pausa el temporizador de mano de obra acumulando los minutos dedicados.
      * POST /api/reparaciones/{id}/temporizador/pausar
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PostMapping("/{id}/temporizador/pausar")
     public ResponseEntity<?> pausarTemporizador(@PathVariable Long id) {
         try {
@@ -518,6 +546,7 @@ public class ReparacionController {
      * HU #19: Detiene definitivamente el temporizador y guarda el total en la ficha de la avería.
      * POST /api/reparaciones/{id}/temporizador/terminar
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @PostMapping("/{id}/temporizador/terminar")
     public ResponseEntity<?> terminarTemporizador(@PathVariable Long id) {
         try {
@@ -531,6 +560,7 @@ public class ReparacionController {
      * HU #21: Historial técnico de reparaciones pasadas concluidas de un vehículo (modo solo lectura para mecánicos).
      * GET /api/reparaciones/vehiculo/{vehiculoId}/historial-mecanico?excluirReparacionId=...
      */
+    @RequiereRol({"MECANICO", "ADMIN"})
     @GetMapping("/vehiculo/{vehiculoId}/historial-mecanico")
     public ResponseEntity<List<ReparacionResponseDTO>> obtenerHistorialVehiculoParaMecanico(
             @PathVariable Long vehiculoId,
@@ -538,6 +568,7 @@ public class ReparacionController {
         return ResponseEntity.ok(reparacionService.obtenerHistorialVehiculoParaMecanico(vehiculoId, excluirReparacionId));
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping("/estado/{estado}")
     public ResponseEntity<?> obtenerPorEstado(@PathVariable String estado) {
         try {
@@ -547,11 +578,13 @@ public class ReparacionController {
         }
     }
 
+    @RequiereRol({"MECANICO", "ADMIN"})
     @GetMapping("/mecanico/{mecanicoId}")
     public ResponseEntity<List<ReparacionResponseDTO>> obtenerPorMecanico(@PathVariable Long mecanicoId) {
         return ResponseEntity.ok(reparacionService.obtenerPorMecanico(mecanicoId));
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO", "CLIENTE"})
     @GetMapping("/vehiculo/{vehiculoId}")
     public ResponseEntity<List<ReparacionResponseDTO>> obtenerPorVehiculo(@PathVariable Long vehiculoId) {
         return ResponseEntity.ok(reparacionService.obtenerPorVehiculo(vehiculoId));

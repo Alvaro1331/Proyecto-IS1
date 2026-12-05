@@ -1,6 +1,7 @@
 package com.taller.controllers;
 
 import com.taller.models.ConfiguracionTaller;
+import com.taller.security.RequiereRol;
 import com.taller.services.ConfiguracionTallerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,11 +22,13 @@ public class ConfiguracionTallerController {
     @Autowired
     private ConfiguracionTallerService configuracionService;
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping
     public ResponseEntity<ConfiguracionTaller> obtenerConfiguracion() {
         return ResponseEntity.ok(configuracionService.obtenerConfiguracion());
     }
 
+    @RequiereRol({"ADMIN"})
     @PutMapping
     public ResponseEntity<?> actualizarConfiguracion(@RequestBody Map<String, Object> body) {
         try {

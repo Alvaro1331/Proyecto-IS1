@@ -2,6 +2,7 @@ package com.taller.controllers;
 
 import com.taller.dtos.MaterialRequestDTO;
 import com.taller.dtos.MaterialResponseDTO;
+import com.taller.security.RequiereRol;
 import com.taller.services.MaterialService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +35,7 @@ public class MaterialController {
     @Autowired
     private MaterialService materialService;
 
+    @RequiereRol({"ADMIN"})
     @PostMapping
     public ResponseEntity<?> crearMaterial(@Valid @RequestBody MaterialRequestDTO dto) {
         try {
@@ -44,11 +46,13 @@ public class MaterialController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping
     public ResponseEntity<List<MaterialResponseDTO>> obtenerTodos() {
         return ResponseEntity.ok(materialService.obtenerTodos());
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping("/{id}")
     public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
         try {
@@ -58,6 +62,7 @@ public class MaterialController {
         }
     }
 
+    @RequiereRol({"ADMIN", "RECEPCIONISTA", "MECANICO"})
     @GetMapping("/buscar")
     public ResponseEntity<List<MaterialResponseDTO>> buscarPorNombre(@RequestParam String nombre) {
         return ResponseEntity.ok(materialService.buscarPorNombre(nombre));
@@ -67,6 +72,7 @@ public class MaterialController {
      * Actualizar el stock de un material.
      * El frontend envía: { "stock": 50 }
      */
+    @RequiereRol({"ADMIN"})
     @PutMapping("/{id}/stock")
     public ResponseEntity<?> actualizarStock(@PathVariable Long id, @RequestBody Map<String, Integer> body) {
         try {
@@ -88,6 +94,7 @@ public class MaterialController {
      * Ejemplo: POST /api/materiales/3/usar/1
      * → Usa el material con ID 3 en la reparación con ID 1
      */
+    @RequiereRol({"ADMIN", "MECANICO"})
     @PostMapping("/{materialId}/usar/{reparacionId}")
     public ResponseEntity<?> usarMaterial(@PathVariable Long materialId,
                                            @PathVariable Long reparacionId,
@@ -109,6 +116,7 @@ public class MaterialController {
      * Materiales con stock por debajo de un umbral.
      * GET /api/materiales/stock-bajo?umbral=5  → devuelve materiales con menos de 5 unidades
      */
+    @RequiereRol({"ADMIN", "MECANICO"})
     @GetMapping("/stock-bajo")
     public ResponseEntity<List<MaterialResponseDTO>> obtenerStockBajo(
             @RequestParam(defaultValue = "5") Integer umbral) {
@@ -119,6 +127,7 @@ public class MaterialController {
      * HU #60: Actualiza nombre, descripción y precio unitario de un material sin tocar stock ni tesorería.
      * PUT /api/materiales/{id}
      */
+    @RequiereRol({"ADMIN"})
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizarMaterial(@PathVariable Long id, @RequestBody Map<String, Object> body) {
         try {
@@ -139,6 +148,7 @@ public class MaterialController {
      * HU #60: Elimina un material del catálogo si no tiene usos en reparaciones históricas.
      * DELETE /api/materiales/{id}
      */
+    @RequiereRol({"ADMIN"})
     @DeleteMapping("/{id}")
     public ResponseEntity<?> eliminarMaterial(@PathVariable Long id) {
         try {
