@@ -41,11 +41,13 @@ Bienvenido al README de nuestro proyecto: un software encargado de la gestión i
 
 ## Equipo de desarrollo
 
-- Marta Barbero Fuentes
-- Nicolás Rodríguez Torrevejano
-- Marcos Arévalo Garrido
-- Marcos Martín Clemente
-- Álvaro Sánchez Camacho
+| Nombre | Usuario | Rol |
+| :--- | :--- | :--- |
+| Marta Barbero Fuentes | [`@martabarfue`](https://github.com/martabarfue) | Desarrolladora |
+| Nicolás Rodríguez Torrevejano | [`@nicrod01`](https://github.com/nicrod01) | Desarrollador |
+| Marcos Arévalo Garrido | [`@marcarev`](https://github.com/marcarev) | Scrum Master y desarrollador |
+| Marcos Martín Clemente | [`@marcosmart-1`](https://github.com/marcosmart-1) | Desarrollador |
+| Álvaro Sánchez Camacho | [`@Alvaro1331`](https://github.com/Alvaro1331) | Desarrollador |
 
 ---
 
