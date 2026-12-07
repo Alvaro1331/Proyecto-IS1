@@ -28,7 +28,7 @@ Bienvenido al README de nuestro proyecto: un software encargado de la gestión i
   - [Estándar del entorno (JDK 17)](#estándar-del-entorno-y-versión-de-java-jdk-17)
   - [Suite de pruebas unitarias y seguridad](#suite-completa-de-pruebas-unitarias-y-seguridad-junit-5--mockito)
   - [Módulos avanzados](#módulos-y-arquitectura-avanzada)
-  - [Documentación del repositorio](#documentación-del-repositorio)
+  - [Documentación del repositorio](#documentación-del-repositorio-y-enlaces-de-seguimiento)
 - [Lógica principal del backend](#lógica-principal-del-backend)
 - [Estructura del frontend](#estructura-del-frontend)
 - [Información para usuarios](#información-para-usuarios)
@@ -82,7 +82,7 @@ Si te acabas de clonar el repositorio, sigue estos pasos:
 
 Para garantizar la compatibilidad entre todos los integrantes del equipo y evitar errores de compilación cruzada, el proyecto está estandarizado en **Java 17 (LTS)** (usando distribuciones como *Eclipse Temurin JDK 17* o *Microsoft OpenJDK 17*):
 
-- Tanto `backend/pom.xml` como el flujo de GitHub Actions fijan la versión de Java en **17**.
+- Tanto `backend/pom.xml` (versión **`1.0.0`**) como el flujo de GitHub Actions fijan la versión de Java en **17**.
 - Se recomienda que cualquier nuevo colaborador configure su IDE con esta versión de JDK.
 
 ### Suite Completa de Pruebas Unitarias y Seguridad (JUnit 5 + Mockito)
@@ -97,12 +97,13 @@ El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas
   - **Almacén, Vehículos, CRUDs y Persistencia Cloud (HU #58–#63, #66 y #67):** Validación de stock negativo o insuficiente, bloqueo de consumo de piezas sin presupuesto aceptado, matrículas duplicadas o vacías, edición/baja protegida de entidades y persistencia binaria de fotografías de incidencias en base de datos para despliegues en Azure.
   - **Gestión de Citas Previas y Calendario Configurable:** Detección de fines de semana, festivos oficiales nacionales, días de apertura semanal configurables por el administrador y fechas de cierre puntual (vacaciones/puentes).
   - **Priorización, Cola Cronológica, Temporizador y Supervisión (HU #7, #8, #19, #20, #21):** Ordenación dinámica de reparaciones por categoría, cola cronológica de espera `PENDIENTE`, ciclo Iniciar/Pausar/Terminar con bloqueo de tareas simultáneas, supervisión RBAC de tiempos por mecánico e historial técnico de solo lectura.
-- **Cómo ejecutar las pruebas:**
+- **Cómo ejecutar las pruebas y cobertura (JaCoCo):**
   - **Desde IntelliJ IDEA:** Clic derecho sobre `PruebasUnitariasTest.java` y seleccionar *Run 'PruebasUnitariasTest'* (o atajo `Mayús+F10`). Se mostrarán los **86 checks verdes**.
   - **Desde consola (Maven):** Situarse en la carpeta `backend/` y ejecutar:
     ```powershell
     .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
     ```
+    Además, `backend/pom.xml` integra `jacoco-maven-plugin` (`0.8.14`) en fase `test` para generar informes de cobertura, y el workflow de GitHub Actions (`.github/workflows/main_motorflow-app.yml`) ejecuta automáticamente toda la suite en cada `push` a `main` antes del despliegue en Azure.
 - **Documentación de pruebas entregable:** En la carpeta `Pruebas_unitarias/` están disponibles el informe técnico interactivo (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`), su versión lista para imprimir (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`) y el código íntegro (`CODIGO_PRUEBAS_UNITARIAS.txt`).
 
 ### Módulos y Arquitectura Avanzada
@@ -121,7 +122,7 @@ Además del código fuente, el repositorio y GitHub centralizan toda la document
 
 - **[Wiki del Proyecto (Scrum, Sprints 1–5 y Checklist/DoD)](https://github.com/Alvaro1331/Proyecto-IS1/wiki):** Documentación completa de ceremonias Scrum, métricas de velocidad y guía del proyecto.
 - **[Tablero Kanban en GitHub Projects](https://github.com/users/Alvaro1331/projects/2):** Seguimiento visual del estado de todas las Historias de Usuario e Issues.
-- **[`Historias_de_usuario/`](Historias_de_usuario/):** Catálogo completo de historias de usuario bajo criterios INVEST en HTML y PDF ([`DOCUMENTO_HISTORIAS_DE_USUARIO.html`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.html) y [`DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)).
+- **[`Historias_de_usuario/`](Historias_de_usuario/):** Catálogo completo con **46 Historias de Usuario activas** (más trazabilidad de épicas y RRTTFF) bajo criterios INVEST en HTML y PDF ([`DOCUMENTO_HISTORIAS_DE_USUARIO.html`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.html) y [`DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)).
 - **[`Gestión_de_riesgos/`](Gesti%C3%B3n_de_riesgos/):** Matriz completa de análisis de riesgos y plan RSGR ([`ANALISIS_DE_RIESGOS.xlsx`](Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx), [`GESTION_DE_RIESGOS_RELEVANTES.docx`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.docx) y [`GESTION_DE_RIESGOS_RELEVANTES.pdf`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)).
 - **[`Pruebas_unitarias/`](Pruebas_unitarias/):** Informe técnico de cambios y las 86 pruebas unitarias ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas_unitarias/CODIGO_PRUEBAS_UNITARIAS.txt)).
 - **[`Revisiones/`](Revisiones/):** Actas oficiales de las Revisiones Técnicas Formales realizadas ([`Revisadores/`](Revisiones/Revisadores/)) y recibidas ([`Revisados/`](Revisiones/Revisados/)).
@@ -131,7 +132,7 @@ Además del código fuente, el repositorio y GitHub centralizan toda la document
 
 ## Lógica principal del backend
 
-El servidor Java con Spring Boot gestiona usuarios, clientes, inventario, citas, presupuestos, facturación, tesorería y el ciclo completo de cada reparación. Actualmente la API REST expone **74 endpoints** repartidos en 9 controladores (`Usuario`, `Cliente`, `Vehiculo`, `Material`, `Reparacion`, `CitaPrevia`, `Factura`, `Notificacion` y `ConfiguracionTaller`).
+El servidor Java con Spring Boot gestiona usuarios, clientes, inventario, citas, presupuestos, facturación, tesorería y el ciclo completo de cada reparación. Actualmente la API REST expone **86 mapeos HTTP** (**85 rutas distintas**, incluyendo la variante multipart/JSON para subir incidencias) repartidos en 9 controladores (`Usuario`, `Cliente`, `Vehiculo`, `Material`, `Reparacion`, `CitaPrevia`, `Factura`, `Notificacion` y `ConfiguracionTaller`), con **76 endpoints protegidos** mediante `@RequiereRol` y token Bearer y **10 públicos** (login, registro, recuperación de contraseña, consulta por localizador, lectura de fotos de incidencias y disponibilidad/alta pública de citas).
 
 La información se organiza en las siguientes entidades principales:
 
@@ -162,7 +163,7 @@ Reglas de negocio destacadas:
 
 ## Estructura del frontend
 
-La interfaz web está desarrollada en **HTML, CSS y JavaScript nativo**, conectada al backend mediante `fetch` con datos reales de MySQL. Cuenta con diseño visual corporativo en azul y soporte para **modo claro y modo oscuro** (`js/theme.js`). En el despliegue a Azure, GitHub Actions sincroniza automáticamente la carpeta `frontend/` dentro de `backend/src/main/resources/static/` para que Spring Boot sirva la web completa.
+La interfaz web está desarrollada en **HTML, CSS y JavaScript nativo**, conectada al backend mediante `fetch` con datos reales de MySQL. Cuenta con diseño visual corporativo en azul y soporte para **modo claro y modo oscuro** (`js/theme.js`). Durante la compilación con Maven (ejecución `copy-frontend-to-static` en `backend/pom.xml`), se copia automáticamente la carpeta `frontend/` dentro de `backend/target/classes/static/` para que Spring Boot sirva la web completa en el JAR desplegado en Azure.
 
 Pantallas y archivos principales:
 
@@ -172,10 +173,10 @@ Pantallas y archivos principales:
 4. **Inicio de sesión (`pages/login.html`):** Con dos pestañas:
    - *Área Clientes:* Inicio de sesión, registro y recuperación de contraseña con código de 6 dígitos.
    - *Personal del Taller:* Acceso para administrador, recepcionista y mecánicos con redirección automática a su panel.
-5. **Panel privado del Cliente (`pages/dashboard-cliente.html`):** Visualización de vehículos, vinculación de nuevos localizadores, notificaciones, aceptación de presupuestos online y consulta de facturas.
-6. **Panel del Recepcionista (`pages/dashboard-recepcionista.html`):** Alta de clientes y vehículos, gestión de citas previas, apertura de órdenes de reparación, listado general y formalización de entrega y cobro.
+5. **Panel privado del Cliente (`pages/dashboard-cliente.html`):** Visualización de vehículos, vinculación de nuevos localizadores, notificaciones, aceptación de presupuestos online, consulta de facturas, edición de perfil/datos fiscales y cambio de contraseña.
+6. **Panel del Recepcionista (`pages/dashboard-recepcionista.html`):** Alta, edición y baja de clientes y vehículos, gestión de citas previas, buscador de historial de precios de reparaciones similares, apertura de órdenes de reparación, listado general y formalización de entrega y cobro.
 7. **Panel del Mecánico (`pages/dashboard-mecanico.html`):** Cola de reparaciones asignadas con prioridad, temporizador de trabajo (`Iniciar` / `Pausar` / `Terminar`), consumo de piezas del almacén y registro de incidencias con fotografías.
-8. **Panel del Administrador / Jefe (`pages/dashboard-admin.html`):** Gestión de empleados, asignación de averías, supervisión de tiempos por mecánico, historial técnico, control de inventario con alertas de bajo stock, confirmación de calidad, tesorería y configuración de tarifas/márgenes.
+8. **Panel del Administrador / Jefe (`pages/dashboard-admin.html`):** Gestión de empleados, asignación de averías, supervisión de tiempos por mecánico, historial técnico, control de inventario con alertas de bajo stock, confirmación de calidad, tesorería (con historial y reversión de gastos), calendario de apertura/festivos/cierres y configuración de tarifas/márgenes.
 9. **Archivos compartidos (`js/app.js`, `js/theme.js` y `css/styles.css`):** `app.js` centraliza la comunicación con la API (detectando automáticamente `http://localhost:8080/api` en local y `/api` en producción) y la gestión de sesión/avisos; `theme.js` gestiona el selector de tema claro/oscuro sin parpadeo; y `styles.css` unifica el diseño en toda la aplicación.
 
 ---
@@ -194,12 +195,13 @@ La aplicación cuenta con interfaces adaptadas a las necesidades de cada tipo de
   - Vincular nuevas reparaciones pegando su código localizador.
   - Revisar el presupuesto formal desglosado (piezas y mano de obra) y aceptarlo online para autorizar la reparación.
   - Consultar tu factura detallada una vez el coche esté listo.
+  - Editar tus datos de contacto/fiscales y cambiar tu contraseña desde tu perfil.
 - **¿Has olvidado tu contraseña?** Dispones de la opción *Recuperar contraseña*, donde introduces tu correo y el sistema genera un código de verificación de 6 dígitos.
 
 #### 2. Si eres Recepcionista:
 - Inicia sesión con tus credenciales de recepción (ej. `laura@taller.com` / `laura123`).
-- **Registrar entrada de vehículos:** Da de alta el coche indicando matrícula, marca, modelo y los datos del dueño. Si el cliente ya vino antes, el sistema lo reconoce automáticamente por su teléfono.
-- **Gestionar citas y abrir órdenes de reparación:** Consulta las citas del día, describe la avería indicada por el cliente, introduce una estimación orientativa y los días estimados de trabajo. Se generará de inmediato el código localizador único.
+- **Registrar y mantener clientes/vehículos:** Da de alta el coche indicando matrícula, marca, modelo y los datos del dueño (si el cliente ya vino antes, se reconoce por teléfono), además de poder editar o eliminar fichas sin historial activo.
+- **Gestionar citas y abrir órdenes de reparación:** Consulta las citas del día, oriéntate con el buscador de historial de precios de reparaciones similares, describe la avería indicada por el cliente, introduce una estimación orientativa y los días estimados de trabajo. Se generará de inmediato el código localizador único.
 - **Entregar y Cobrar:** Cuando la reparación esté confirmada por el administrador, podrás formalizar la entrega al cliente y cobrar la factura.
 
 #### 3. Si eres Mecánico:
@@ -215,7 +217,7 @@ La aplicación cuenta con interfaces adaptadas a las necesidades de cada tipo de
 - **Asignación de averías y supervisión:** Asigna cada reparación abierta al mecánico más adecuado, supervisa los tiempos invertidos por cada mecánico y consulta el historial técnico.
 - **Control de Inventario y Almacén:** Añade piezas, modifica precios y consulta alertas visuales automáticas en rojo cuando el stock de algún material baje del umbral mínimo.
 - **Confirmación de Calidad:** Revisa las reparaciones finalizadas por los mecánicos y confírmalas para dar luz verde a su entrega y facturación.
-- **Caja y Configuración del Taller:** Modifica el margen de beneficio comercial (por defecto 15%) y el precio oficial de la hora de mano de obra (por defecto 35 €/h), supervisando los ingresos y gastos reales del negocio.
+- **Caja, Calendario y Configuración del Taller:** Modifica el margen de beneficio comercial (por defecto 15%) y el precio oficial de la hora de mano de obra (por defecto 35 €/h), configura los días de apertura semanal, festivos nacionales y cierres puntuales, y supervisa los ingresos y gastos reales (incluyendo reversión de gastos registrados por error).
 
 ### Cuentas de Demostración para Pruebas Inmediatas
 
