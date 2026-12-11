@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Informe de Cambios y Pruebas (Unitarias y Caja Negra) - MotorFlow</title>
+    <title>Informe de Cambios y Pruebas (Unitarias, Caja Negra y Caja Blanca) - MotorFlow</title>
     <style>
         @page {
             size: A4;
@@ -153,16 +153,16 @@
 
     <div class="header-cover">
         <h1>MOTORFLOW</h1>
-        <h2>Informe Técnico: Configuración, Ejecución y Manual Completo de Pruebas (Unitarias y de Caja Negra)</h2>
+        <h2>Informe Técnico: Configuración, Ejecución y Manual Completo de Pruebas (Unitarias, Caja Negra y Caja Blanca)</h2>
         <div class="meta-box">
             <strong>Proyecto:</strong> Ingeniería de Software 1 (Proyecto-IS1) &nbsp;|&nbsp; 
             <strong>Fecha:</strong> Diciembre 2026 &nbsp;|&nbsp; 
-            <strong>Estado:</strong> 100% Operativo y Verificado (118 Pruebas: 86 Unitarias + 32 de Caja Negra)
+            <strong>Estado:</strong> 100% Operativo y Verificado (142 Pruebas: 86 Unitarias + 32 Caja Negra + 24 Caja Blanca)
         </div>
     </div>
 
     <div class="alert alert-success">
-        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo, la suite de <strong>86 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost, Configuración Global CORS y Recursos Estáticos y Calendario Configurable de Días de Apertura y Cierres del Taller HU #71)</strong> y las <strong>32 pruebas funcionales de caja negra (AVL, Partición de Equivalencia, Tablas de Decisión RBAC HTTP con MockMvc, Transición de Estados y Facturación)</strong> se encuentran completamente configuradas y verificadas (<strong>118/118 PASS</strong>).
+        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo, la suite de <strong>86 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost, Configuración Global CORS y Recursos Estáticos y Calendario Configurable de Días de Apertura y Cierres del Taller HU #71)</strong>, las <strong>32 pruebas funcionales de caja negra (AVL, Partición de Equivalencia, Tablas de Decisión RBAC HTTP con MockMvc, Transición de Estados y Facturación)</strong> y las <strong>24 pruebas estructurales de caja blanca (Cobertura de Sentencias/Ramas, Condiciones MC/DC, Caminos Independientes y Bucles con informe JaCoCo)</strong> se encuentran completamente configuradas y verificadas (<strong>142/142 PASS</strong>).
     </div>
 
     <h2 class="section-title">1. Diagnóstico y Corrección en IntelliJ IDEA</h2>
@@ -1252,41 +1252,341 @@
 
     <div class="page-break"></div>
 
-    <h2 class="section-title">7. Guía de Ejecución y Validación de las Pruebas</h2>
+    <h2 class="section-title">7. Pruebas Estructurales de Caja Blanca (24 Casos — CB-01 a CB-24) y Cobertura JaCoCo</h2>
+
+    <div class="concept-card">
+        <strong>Definición Clave:</strong> Una <strong>prueba de caja blanca</strong> (o prueba estructural) se diseña analizando directamente el código fuente interno: sus sentencias, bifurcaciones (<code>if / else / switch</code>), condiciones booleanas compuestas, caminos de ejecución independientes y bucles. Su objetivo es garantizar la máxima cobertura estructural del código y detectar ramas ocultas o combinaciones lógicas no ejercitadas, cuantificando el resultado con <strong>JaCoCo</strong>.
+    </div>
+
+    <h3 class="subsection-title">7.1. Alcance y Técnicas Estructurales Aplicadas</h3>
+    <p>
+        La suite estructural se implementa en <code>backend/src/test/java/com/taller/PruebasCajaBlancaTest.java</code>, organizada en 4 clases anidadas <code>@Nested</code> con JUnit 5 y Mockito para cubrir las siguientes métricas estructurales:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 26%;">Técnica de Caja Blanca</th>
+                <th style="width: 14%;">Casos</th>
+                <th style="width: 60%;">¿Qué verifica en el código interno de MotorFlow?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cobertura de Sentencias y Ramas</strong></td>
+                <td><code>CB-01</code> a <code>CB-08</code></td>
+                <td>Ejecuta cada rama verdadera/falsa, <code>switch</code> y bloque defensivo en <code>PasswordSecurityService</code>, <code>TokenSessionService</code> (incluyendo expiración automática), <code>AuthSecurityInterceptor</code>, <code>ConfiguracionTallerService</code>, <code>Factura</code>, <code>NotificacionService</code> y parada de temporizador en <code>ReparacionService</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Cobertura de Condiciones (MC/DC)</strong></td>
+                <td><code>CB-09</code> a <code>CB-14</code></td>
+                <td>Aísla cada subcondición booleana en expresiones compuestas para que altere de forma independiente el resultado en <code>PresupuestoReparacion.estaCaducado()</code>, <code>CitaPreviaService</code> (<code>esDiaLaborable</code>, <code>esFestivoAplicable</code>, <code>calcularNivelColor</code>), ramas SMTP de <code>RecuperacionPasswordService</code> y guardas de <code>ReparacionService</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Cobertura de Caminos Independientes</strong></td>
+                <td><code>CB-15</code> a <code>CB-20</code></td>
+                <td>Recorre los caminos linealmente independientes (complejidad ciclomática) de <code>RecuperacionPasswordService</code>, los 6 motivos de bloqueo en <code>obtenerDisponibilidadDia()</code>, reactivación en <code>cambiarEstadoCita()</code>, resolución de vehículo/cliente en <code>crearCita()</code> y todas las decisiones de <code>validarTransicionEstado()</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Cobertura de Bucles (0, 1 y N)</strong></td>
+                <td><code>CB-21</code> a <code>CB-24</code></td>
+                <td>Ejercita bucles con 0, 1 y múltiples iteraciones (más entradas sucias/desordenadas) en <code>PresupuestoReparacion.recalcularTotales()</code>, <code>CitaPreviaService.obtenerCalendarioTaller()</code>, <code>ConfiguracionTallerService</code> y recorrido carácter a carácter en <code>PasswordSecurityService.validarFortaleza()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">7.2. Catálogo Completo de las 24 Pruebas de Caja Blanca</h3>
+
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 12px; margin: 8px 0; font-size: 8.4pt;">
+        <strong>Leyenda de colores (24/24 pruebas aprobadas):</strong>
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="display: inline-block; width: 14px; height: 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 3px;"></span>
+            Cobertura estructural de negocio, condiciones y bucles
+        </span>
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="display: inline-block; width: 14px; height: 14px; background: #fff1f2; border: 1px solid #fecaca; border-radius: 3px;"></span>
+            Cobertura de ramas y caminos de seguridad, tokens y recuperación
+        </span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID</th>
+                <th style="width: 24%;">Clase / Método</th>
+                <th style="width: 43%;">Caminos, Ramas o Condiciones Cubiertas</th>
+                <th style="width: 26%;">Aserciones y Cobertura Verificada</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="security-row">
+                <td><strong>CB-01</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>hashear()</code> / <code>coincide()</code></td>
+                <td><strong>[Ramas]</strong> <code>null</code>, cadena vacía, texto plano vs ya hasheada (evita doble BCrypt), hash BCrypt y texto plano heredado.</td>
+                <td><code>assertEquals(hash, hashear(hash))</code><br><code>assertTrue(coincide(...))</code> (100% ramas)</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-02</strong></td>
+                <td><code>TokenSessionService</code><br><code>crear/obtener/cerrar()</code></td>
+                <td><strong>[Ramas]</strong> Rol <code>null</code>, token nulo/blanco/inexistente, sesión expirada (limpieza del mapa) y <code>cerrarSesion(null)</code>.</td>
+                <td><code>assertNull(obtenerSesion(caducado))</code><br><code>assertFalse(sesiones.containsKey(...))</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-03</strong></td>
+                <td><code>AuthSecurityInterceptor</code><br><code>preHandle()</code></td>
+                <td><strong>[Ramas]</strong> Handler no-<code>HandlerMethod</code>, <code>@RequiereRol</code> a nivel de clase, cabecera <code>Basic</code> (sin Bearer), rol <code>403</code> y <code>ADMIN</code> válido.</td>
+                <td><code>assertEquals(401, ...)</code> / <code>403</code><br><code>assertTrue(preHandle(...))</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-04</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>obtenerConfiguracion()</code></td>
+                <td><strong>[Ramas]</strong> Creación inicial cuando <code>findAll()</code> está vacío, fallback L-V ante días inválidos, cadena vacía e ignorado de fecha corrupta.</td>
+                <td><code>verify(repo).save(...)</code><br><code>assertEquals(Set.of(2026-08-15), ...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-05</strong></td>
+                <td><code>Factura</code><br><code>recalcularImportes()</code></td>
+                <td><strong>[Ramas]</strong> Invocación con los 5 parámetros a <code>null</code> para recorrer todas las ramas ternarias por defecto (<code>0 / 35 / 15 / 21</code>).</td>
+                <td><code>assertEquals(35.0, precioHora)</code><br><code>assertEquals(0.0, totalFactura)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-06</strong></td>
+                <td><code>NotificacionService</code><br><code>crearYProcesarNotificacion()</code></td>
+                <td><strong>[Ramas]</strong> Guarda <code>cliente == null</code> (retorna <code>null</code>), cliente sin email (solo SMS) y cliente con email completo.</td>
+                <td><code>verifyNoInteractions(repo)</code><br><code>verify(repo, times(2)).save(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-07</strong></td>
+                <td><code>NotificacionService</code><br><code>notificarCambioEstadoCita()</code></td>
+                <td><strong>[Ramas]</strong> Guardas <code>cita == null</code>, estado igual al previo, rama <code>default</code> (<code>PENDIENTE</code>) y 3 casos del <code>switch</code> (<code>CONFIRMADA</code>, <code>RECEPCIONADA</code>, <code>CANCELADA</code> con/sin motivo).</td>
+                <td><code>verify(repo, times(4)).save(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-08</strong></td>
+                <td><code>ReparacionService</code><br><code>actualizarEstado()</code></td>
+                <td><strong>[Ramas]</strong> Rama de parada automática del temporizador cuando pasa a <code>FINALIZADA</code> con estado <code>EN_MARCHA</code>.</td>
+                <td><code>assertEquals("DETENIDO", ...)</code><br><code>assertTrue(horasTrabajo >= 0.5)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-09</strong></td>
+                <td><code>PresupuestoReparacion</code><br><code>estaCaducado()</code></td>
+                <td><strong>[MC/DC]</strong> Evaluación independiente de <code>fechaValidez != null</code>, <code>isAfter(fechaValidez)</code> y estado <code>PENDIENTE_ACEPTACION</code>.</td>
+                <td>3 casos falsos + 1 verdadero (<code>assertTrue</code> / <code>assertFalse</code>)</td>
+            </tr>
+            <tr>
+                <td><strong>CB-10</strong></td>
+                <td><code>CitaPreviaService</code><br><code>esDiaLaborable()</code></td>
+                <td><strong>[MC/DC]</strong> Las 4 combinaciones de <code>esDiaSemanaAbierto &amp;&amp; !esFestivoAplicable &amp;&amp; !esDiaCerradoEspecial</code>.</td>
+                <td>1 día válido (<code>true</code>) y 3 bloqueos individuales (<code>false</code>)</td>
+            </tr>
+            <tr>
+                <td><strong>CB-11</strong></td>
+                <td><code>CitaPreviaService</code><br><code>esFestivoAplicable()</code></td>
+                <td><strong>[MC/DC]</strong> <code>configuracionTallerService == null</code>, flag <code>cerrarFestivosNacionales = false</code> y flag <code>true</code> en festivo/laborable.</td>
+                <td><code>assertTrue</code> / <code>assertFalse</code> en las 4 ramas</td>
+            </tr>
+            <tr>
+                <td><strong>CB-12</strong></td>
+                <td><code>CitaPreviaService</code><br><code>calcularNivelColor()</code></td>
+                <td><strong>[MC/DC]</strong> Tres niveles internos de ocupación: <code>4/8</code> (50% → <code>VERDE</code>), <code>5/8</code> (62.5% → <code>AMARILLO</code>) y <code>8/8</code> (100% → <code>ROJO</code>).</td>
+                <td><code>assertEquals("VERDE" / "AMARILLO" / "ROJO", ...)</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-13</strong></td>
+                <td><code>RecuperacionPasswordService</code><br><code>solicitarCodigo()</code> (SMTP)</td>
+                <td><strong>[MC/DC]</strong> Modo consola local, SMTP con <code>mailUsername</code>, SMTP sin remitente y excepción SMTP controlada.</td>
+                <td><code>verify(mailSender, times(2)).send(...)</code><br><code>assertThrows(IllegalStateException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-14</strong></td>
+                <td><code>ReparacionService</code><br><code>actualizarEstado()</code></td>
+                <td><strong>[MC/DC]</strong> Guardas previas antes de pasar a <code>EN_PROCESO</code>: sin mecánico, sin presupuesto en BD y presupuesto pendiente de aceptación.</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-15</strong></td>
+                <td><code>RecuperacionPasswordService</code><br><code>solicitarCodigo()</code></td>
+                <td><strong>[Caminos]</strong> Email nulo/blanco, email inexistente, cliente presencial sin cuenta (<code>!tieneCuenta()</code>) y solicitud normalizada válida.</td>
+                <td>3 caminos de error + 1 camino válido</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-16</strong></td>
+                <td><code>RecuperacionPasswordService</code><br><code>verificar/restablecer()</code></td>
+                <td><strong>[Caminos]</strong> Vacíos, sin solicitud, código erróneo, código expirado (borrado automático del mapa), confirmación distinta y cambio BCrypt exitoso.</td>
+                <td><code>assertFalse(mapa.containsKey(...))</code><br><code>assertTrue(estaHasheada(...))</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-17</strong></td>
+                <td><code>CitaPreviaService</code><br><code>obtenerDisponibilidadDia()</code></td>
+                <td><strong>[Caminos]</strong> Los 6 caminos de <code>motivoBloqueo</code>: fecha pasada, cierre especial, día cerrado, festivo, día lleno (excluyendo <code>CANCELADA</code>) y libre.</td>
+                <td>Verifica <code>habilitado</code>, <code>ocupadasDia</code> y <code>motivoBloqueo</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-18</strong></td>
+                <td><code>CitaPreviaService</code><br><code>cambiarEstadoCita()</code></td>
+                <td><strong>[Caminos]</strong> ID inexistente, estado vacío/inválido, reactivación desde <code>CANCELADA</code> con día lleno vs libre y notificación de confirmación.</td>
+                <td><code>assertThrows(IllegalStateException.class)</code><br><code>verify(notifService).notificarCambioEstadoCita(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-19</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[Caminos]</strong> <code>vehiculoId</code> inexistente, sin matrícula ni ID, alta nueva sin cliente, alta automática de cliente/vehículo y cita duplicada en franja.</td>
+                <td><code>verify(clienteRepo).save(...)</code><br><code>verify(vehiculoRepo).save(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-20</strong></td>
+                <td><code>ReparacionService</code><br><code>validarTransicionEstado()</code></td>
+                <td><strong>[Caminos]</strong> Todos los caminos de decisión: desde <code>ENTREGADA/CANCELADA</code>, hacia <code>CANCELADA</code>, retroceso, saltos desde <code>PENDIENTE/EN_PROCESO/FINALIZADA</code> y paso válido.</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code> y <code>assertEquals("EN_PROCESO", ...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-21</strong></td>
+                <td><code>PresupuestoReparacion</code><br><code>recalcularTotales()</code></td>
+                <td><strong>[Bucles]</strong> Iteración sobre <code>lineas</code> con <code>0</code> elementos (0.00 €), <code>1</code> línea <code>PIEZA</code> y <code>3</code> líneas mixtas (<code>PIEZA</code> + <code>MANO_OBRA</code>).</td>
+                <td><code>assertEquals(69.58, ...)</code><br><code>assertEquals(236.56, ...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-22</strong></td>
+                <td><code>CitaPreviaService</code><br><code>obtenerCalendarioTaller()</code></td>
+                <td><strong>[Bucles]</strong> Bucle <code>while (!cursor.isAfter(fin))</code> con <code>1</code> día exacto, <code>3</code> días filtrando <code>CONFIRMADA</code> y mes completo por defecto (<code>null</code>).</td>
+                <td><code>assertEquals(1 / 3 / diasMes, resumen.size())</code></td>
+            </tr>
+            <tr>
+                <td><strong>CB-23</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracionCompleta()</code></td>
+                <td><strong>[Bucles]</strong> Bucles sobre listas con <code>0</code> cierres, <code>1</code> día de apertura y <code>N</code> valores con blancos, duplicados y orden invertido.</td>
+                <td><code>assertEquals("LUNES,MARTES,VIERNES", ...)</code><br><code>assertEquals("2026-08-01,2026-12-31", ...)</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CB-24</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>validarFortaleza()</code></td>
+                <td><strong>[Bucles]</strong> Recorrido carácter a carácter con letra+dígito al inicio, al final, combinados con símbolos y solo símbolos (<code>0</code> coincidencias).</td>
+                <td><code>assertDoesNotThrow</code> en válidos y <code>assertThrows</code> en solo símbolos</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">7.3. Cobertura Estructural Medida con JaCoCo (Suite Completa de 142 Pruebas)</h3>
+    <p>
+        Tras ejecutar conjuntamente las 86 pruebas unitarias, las 32 de caja negra y las 24 de caja blanca mediante Maven (<code>jacoco-maven-plugin:0.8.14</code>), se obtuvieron las siguientes métricas reales en las clases auditadas:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 31%;">Clase Auditada</th>
+                <th style="width: 23%;">Instrucciones Cubiertas</th>
+                <th style="width: 23%;">Ramas Cubiertas</th>
+                <th style="width: 23%;">Líneas Cubiertas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="security-row">
+                <td><code>PasswordSecurityService</code></td>
+                <td><code>128 / 128</code> (<strong>100,0%</strong>)</td>
+                <td><code>34 / 34</code> (<strong>100,0%</strong>)</td>
+                <td><code>31 / 31</code> (<strong>100,0%</strong>)</td>
+            </tr>
+            <tr class="security-row">
+                <td><code>TokenSessionService</code></td>
+                <td><code>84 / 84</code> (<strong>100,0%</strong>)</td>
+                <td><code>12 / 12</code> (<strong>100,0%</strong>)</td>
+                <td><code>22 / 22</code> (<strong>100,0%</strong>)</td>
+            </tr>
+            <tr class="security-row">
+                <td><code>AuthSecurityInterceptor</code></td>
+                <td><code>116 / 116</code> (<strong>100,0%</strong>)</td>
+                <td><code>19 / 20</code> (<strong>95,0%</strong>)</td>
+                <td><code>29 / 29</code> (<strong>100,0%</strong>)</td>
+            </tr>
+            <tr class="security-row">
+                <td><code>RecuperacionPasswordService</code></td>
+                <td><code>258 / 263</code> (<strong>98,1%</strong>)</td>
+                <td><code>27 / 32</code> (<strong>84,4%</strong>)</td>
+                <td><code>57 / 57</code> (<strong>100,0%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>CitaPreviaService</code></td>
+                <td><code>1789 / 2002</code> (<strong>89,4%</strong>)</td>
+                <td><code>242 / 344</code> (<strong>70,3%</strong>)</td>
+                <td><code>318 / 344</code> (<strong>92,4%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>PresupuestoReparacion</code></td>
+                <td><code>370 / 431</code> (<strong>85,8%</strong>)</td>
+                <td><code>17 / 24</code> (<strong>70,8%</strong>)</td>
+                <td><code>79 / 92</code> (<strong>85,9%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>ConfiguracionTallerService</code></td>
+                <td><code>393 / 461</code> (<strong>85,2%</strong>)</td>
+                <td><code>51 / 66</code> (<strong>77,3%</strong>)</td>
+                <td><code>83 / 92</code> (<strong>90,2%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>Factura</code></td>
+                <td><code>302 / 358</code> (<strong>84,4%</strong>)</td>
+                <td><code>10 / 10</code> (<strong>100,0%</strong>)</td>
+                <td><code>62 / 76</code> (<strong>81,6%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>NotificacionService</code></td>
+                <td><code>510 / 706</code> (<strong>72,2%</strong>)</td>
+                <td><code>76 / 138</code> (<strong>55,1%</strong>)</td>
+                <td><code>110 / 146</code> (<strong>75,3%</strong>)</td>
+            </tr>
+            <tr>
+                <td><code>ReparacionService</code></td>
+                <td><code>4670 / 8041</code> (<strong>58,1%</strong>)</td>
+                <td><code>428 / 1021</code> (<strong>41,9%</strong>)</td>
+                <td><code>883 / 1390</code> (<strong>63,5%</strong>)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">8. Guía de Ejecución y Validación de las Pruebas</h2>
     
     <h3 class="subsection-title">A. Ejecución desde IntelliJ IDEA:</h3>
     <ol>
         <li>En la vista de proyecto lateral, despliega la ruta: <code>backend &gt; src &gt; test &gt; java &gt; com.taller</code>.</li>
-        <li>Haz clic derecho sobre <strong><code>PruebasUnitariasTest.java</code></strong>, <strong><code>PruebasCajaNegraTest.java</code></strong> o directamente sobre el paquete <code>com.taller</code> para lanzar toda la suite junta.</li>
+        <li>Haz clic derecho sobre <strong><code>PruebasUnitariasTest.java</code></strong>, <strong><code>PruebasCajaNegraTest.java</code></strong>, <strong><code>PruebasCajaBlancaTest.java</code></strong> o directamente sobre el paquete <code>com.taller</code> para lanzar toda la suite junta.</li>
         <li>Selecciona la opción <strong>Run</strong> (o atajo de teclado Mayús+F10 / Ctrl+Shift+F10).</li>
-        <li>En el panel inferior de IntelliJ se mostrarán los <strong>118 tests con el check verde de aprobación</strong> (86 unitarios + 32 de caja negra).</li>
+        <li>En el panel inferior de IntelliJ se mostrarán los <strong>142 tests con el check verde de aprobación</strong> (86 unitarios + 32 de caja negra + 24 de caja blanca).</li>
     </ol>
 
     <h3 class="subsection-title">B. Ejecución por consola con Maven:</h3>
     <p>Desde una terminal de PowerShell en la raíz del proyecto o en la carpeta <code>backend</code>, ejecuta el comando de pruebas:</p>
     <div class="code-block">.\backend\apache-maven-3.9.6\bin\mvn.cmd -f backend\pom.xml test
-# También puedes ejecutar cada suite por separado con -Dtest=PruebasUnitariasTest o -Dtest=PruebasCajaNegraTest</div>
+# O ejecuta una suite concreta con -Dtest=PruebasUnitariasTest, -Dtest=PruebasCajaNegraTest o -Dtest=PruebasCajaBlancaTest</div>
 
-    <h3 class="subsection-title">Salida real verificada en consola (suite completa de 118 pruebas + JaCoCo):</h3>
+    <h3 class="subsection-title">Salida real verificada en consola (suite completa de 142 pruebas + JaCoCo):</h3>
     <div class="code-block">[INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaBucles
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.441 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaCaminosIndependientes
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 1.274 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaCondicionesMCDC
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.138 s
+[INFO] Running com.taller.PruebasCajaBlancaTest$CoberturaSentenciasYRamas
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.748 s
 [INFO] Running com.taller.PruebasCajaNegraTest$VerificacionFuncionalFacturacion
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.099 s
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.003 s
 [INFO] Running com.taller.PruebasCajaNegraTest$TransicionEstadosReparacion
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 3.077 s
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.052 s
 [INFO] Running com.taller.PruebasCajaNegraTest$TablaDecisionRbacApi
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.917 s
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.629 s
 [INFO] Running com.taller.PruebasCajaNegraTest$ParticionEquivalencia
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.389 s
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.029 s
 [INFO] Running com.taller.PruebasCajaNegraTest$AnalisisValoresLimite
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.330 s
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.293 s
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 4.998 s
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 4.777 s
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 118, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 142, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] --- jacoco:0.8.14:report (report) @ backend ---
 [INFO] Analyzed bundle 'backend' with 55 classes
@@ -1294,7 +1594,7 @@
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------</div>
 
-    <h2 class="section-title">8. Pasos para Crear una Nueva Prueba Unitaria de Seguridad (Checklist Rápido)</h2>
+    <h2 class="section-title">9. Pasos para Crear una Nueva Prueba Unitaria de Seguridad (Checklist Rápido)</h2>
     <ol>
         <li><strong>Identificar el vector o regla de seguridad:</strong> Determinar qué condición de autorización o validación (rol, contraseña, token) debe proteger la operación.</li>
         <li><strong>Configurar el escenario malicioso o no autorizado (Arrange):</strong> Simular mediante Mocks al actor no permitido (ej. un usuario con rol inadecuado o credenciales inválidas).</li>
@@ -1305,7 +1605,7 @@
     <div class="alert alert-info">
         <strong>Archivos entregables disponibles en la carpeta <code>Pruebas/</code>:</strong>
         <ul>
-            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico unificado con la suite completa de 118 pruebas (86 unitarias y 32 de caja negra) y el módulo de seguridad.</li>
+            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico unificado con la suite completa de 142 pruebas (86 unitarias, 32 de caja negra y 24 de caja blanca) y el módulo de seguridad.</li>
             <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.html</code>: Versión interactiva para navegador.</li>
             <li><code>CODIGO_PRUEBAS_UNITARIAS.txt</code>: Archivo de texto con el código Java íntegro de las 86 pruebas unitarias listo para copiar.</li>
         </ul>
