@@ -26,7 +26,7 @@ Bienvenido al README de nuestro proyecto: un software encargado de la gestión i
   - [Tecnologías elegidas](#qué-tecnologías-hemos-elegido-y-por-qué)
   - [Cómo arrancar el proyecto en tu ordenador](#cómo-arrancar-el-proyecto-en-tu-ordenador)
   - [Estándar del entorno (JDK 17)](#estándar-del-entorno-y-versión-de-java-jdk-17)
-  - [Suite de pruebas unitarias y seguridad](#suite-completa-de-pruebas-unitarias-y-seguridad-junit-5--mockito)
+  - [Suite de pruebas unitarias, caja negra, caja blanca y seguridad](#suite-completa-de-pruebas-unitarias-caja-negra-caja-blanca-y-seguridad-junit-5--mockito--mockmvc)
   - [Módulos avanzados](#módulos-y-arquitectura-avanzada)
   - [Documentación del repositorio](#documentación-del-repositorio-y-enlaces-de-seguimiento)
 - [Lógica principal del backend](#lógica-principal-del-backend)
@@ -87,9 +87,9 @@ Para garantizar la compatibilidad entre todos los integrantes del equipo y evita
 - Tanto `backend/pom.xml` (versión **`1.0.0`**) como el flujo de GitHub Actions fijan la versión de Java en **17**.
 - Se recomienda que cualquier nuevo colaborador configure su IDE con esta versión de JDK.
 
-### Suite Completa de Pruebas Unitarias y Seguridad (JUnit 5 + Mockito)
+### Suite Completa de Pruebas Unitarias, Caja Negra, Caja Blanca y Seguridad (JUnit 5 + Mockito + MockMvc)
 
-El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas** (ordenadas correlativamente por Historia de Usuario) que garantizan el correcto funcionamiento y la seguridad del taller:
+El sistema dispone de una suite integral de **142 pruebas automatizadas** (**86 unitarias** ordenadas por Historia de Usuario, **32 funcionales de caja negra** y **24 estructurales de caja blanca**) que garantizan el correcto funcionamiento, la cobertura estructural y la seguridad del taller:
 
 - **Ubicación del código de pruebas (142 tests totales):**
   - [`PruebasUnitariasTest.java`](backend/src/test/java/com/taller/PruebasUnitariasTest.java) (**86 pruebas** unitarias y de seguridad ordenadas por HU).
@@ -103,13 +103,13 @@ El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas
   - **Gestión de Citas Previas y Calendario Configurable:** Detección de fines de semana, festivos oficiales nacionales, días de apertura semanal configurables por el administrador y fechas de cierre puntual (vacaciones/puentes).
   - **Priorización, Cola Cronológica, Temporizador y Supervisión (HU #7, #8, #19, #20, #21):** Ordenación dinámica de reparaciones por categoría, cola cronológica de espera `PENDIENTE`, ciclo Iniciar/Pausar/Terminar con bloqueo de tareas simultáneas, supervisión RBAC de tiempos por mecánico e historial técnico de solo lectura.
 - **Cómo ejecutar las pruebas y cobertura (JaCoCo):**
-  - **Desde IntelliJ IDEA:** Clic derecho sobre `PruebasUnitariasTest.java` y seleccionar *Run 'PruebasUnitariasTest'* (o atajo `Mayús+F10`). Se mostrarán los **86 checks verdes**.
-  - **Desde consola (Maven):** Situarse en la carpeta `backend/` y ejecutar:
+  - **Desde IntelliJ IDEA:** Clic derecho sobre el paquete `com.taller` (en `backend/src/test/java`) o sobre cada archivo (`PruebasUnitariasTest.java`, `PruebasCajaNegraTest.java`, `PruebasCajaBlancaTest.java`) y seleccionar *Run* (o atajo `Mayús+F10`). Se mostrarán los **142 checks verdes**.
+  - **Desde consola (Maven):** Situarse en la carpeta `backend/` y ejecutar la suite completa (o filtrar con `-Dtest=...`):
     ```powershell
-    .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
+    .\apache-maven-3.9.6\bin\mvn.cmd test
     ```
     Además, `backend/pom.xml` integra `jacoco-maven-plugin` (`0.8.14`) en fase `test` para generar informes de cobertura, y el workflow de GitHub Actions (`.github/workflows/main_motorflow-app.yml`) ejecuta automáticamente toda la suite en cada `push` a `main` antes del despliegue en Azure.
-- **Documentación de pruebas entregable:** En la carpeta `Pruebas/` están disponibles el informe técnico unificado (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`), su versión lista para imprimir (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`) con las **142 pruebas** (86 unitarias + 32 de caja negra + 24 de caja blanca) y el código íntegro de unitarias (`CODIGO_PRUEBAS_UNITARIAS.txt`).
+- **Documentación de pruebas entregable:** En la carpeta `Pruebas/` están disponibles el informe técnico unificado (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`), su versión lista para imprimir (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`) con las **142 pruebas** (86 unitarias + 32 de caja negra + 24 de caja blanca) y el código íntegro en [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas/CODIGO_PRUEBAS_UNITARIAS.txt), [`CODIGO_PRUEBAS_CAJA_NEGRA.txt`](Pruebas/CODIGO_PRUEBAS_CAJA_NEGRA.txt) y [`CODIGO_PRUEBAS_CAJA_BLANCA.txt`](Pruebas/CODIGO_PRUEBAS_CAJA_BLANCA.txt).
 
 ### Módulos y Arquitectura Avanzada
 
@@ -129,7 +129,7 @@ Además del código fuente, el repositorio y GitHub centralizan toda la document
 - **[Tablero Kanban en GitHub Projects](https://github.com/users/Alvaro1331/projects/2):** Seguimiento visual del estado de todas las Historias de Usuario e Issues.
 - **[`Historias_de_usuario/`](Historias_de_usuario/):** Catálogo completo con **46 Historias de Usuario activas** (más trazabilidad de épicas y RRTTFF) bajo criterios INVEST en HTML y PDF ([`DOCUMENTO_HISTORIAS_DE_USUARIO.html`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.html) y [`DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)).
 - **[`Gestión_de_riesgos/`](Gesti%C3%B3n_de_riesgos/):** Matriz completa de análisis de riesgos y plan RSGR ([`ANALISIS_DE_RIESGOS.xlsx`](Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx), [`GESTION_DE_RIESGOS_RELEVANTES.docx`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.docx) y [`GESTION_DE_RIESGOS_RELEVANTES.pdf`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)).
-- **[`Pruebas/`](Pruebas/):** Informe técnico unificado de cambios y pruebas —86 unitarias, 32 de caja negra y 24 de caja blanca— ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas/CODIGO_PRUEBAS_UNITARIAS.txt)).
+- **[`Pruebas/`](Pruebas/):** Informe técnico unificado de cambios y pruebas —86 unitarias, 32 de caja negra y 24 de caja blanca— ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf), [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas/CODIGO_PRUEBAS_UNITARIAS.txt), [`CODIGO_PRUEBAS_CAJA_NEGRA.txt`](Pruebas/CODIGO_PRUEBAS_CAJA_NEGRA.txt) y [`CODIGO_PRUEBAS_CAJA_BLANCA.txt`](Pruebas/CODIGO_PRUEBAS_CAJA_BLANCA.txt)).
 - **[`Revisiones/`](Revisiones/):** Actas oficiales de las Revisiones Técnicas Formales realizadas ([`Revisadores/`](Revisiones/Revisadores/)) y recibidas ([`Revisados/`](Revisiones/Revisados/)).
 - **Memoria Final del Proyecto:** *(Disponible en la Release definitiva `v1.0.0` de GitHub junto con el documento unificado de entrega final).*
 
