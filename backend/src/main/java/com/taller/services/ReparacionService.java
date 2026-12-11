@@ -2184,6 +2184,14 @@ public class ReparacionService {
                     "No se puede cambiar de " + actual + " a " + nuevo
                             + ". El flujo es: PENDIENTE → EN_PROCESO → FINALIZADA → CONFIRMADA → ENTREGADA");
         }
+        if (actual == EstadoReparacion.PENDIENTE
+                && (nuevo == EstadoReparacion.FINALIZADA
+                || nuevo == EstadoReparacion.CONFIRMADA
+                || nuevo == EstadoReparacion.ENTREGADA)) {
+            throw new IllegalArgumentException(
+                    "No se puede cambiar directamente de PENDIENTE a " + nuevo
+                            + ": primero debe iniciarse la reparación (EN_PROCESO).");
+        }
         if (actual == EstadoReparacion.EN_PROCESO && nuevo == EstadoReparacion.CONFIRMADA) {
             throw new IllegalArgumentException(
                     "Primero el mecánico debe dar por finalizada la reparación (FINALIZADA) antes de que el Administrador la confirme.");

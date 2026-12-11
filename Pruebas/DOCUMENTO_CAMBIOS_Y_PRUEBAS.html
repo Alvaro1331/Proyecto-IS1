@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Informe de Cambios y Pruebas Unitarias - MotorFlow</title>
+    <title>Informe de Cambios y Pruebas (Unitarias y Caja Negra) - MotorFlow</title>
     <style>
         @page {
             size: A4;
@@ -96,6 +96,12 @@
             margin: 9px 0;
             font-size: 8.3pt;
         }
+        thead {
+            display: table-header-group;
+        }
+        tr {
+            page-break-inside: avoid;
+        }
         table th {
             background: #f1f5f9;
             color: #0f172a;
@@ -126,6 +132,8 @@
             overflow-x: auto;
             margin: 6px 0;
             line-height: 1.38;
+            white-space: pre-wrap;
+            page-break-inside: avoid;
         }
         .concept-card {
             background: #f8fafc;
@@ -145,16 +153,16 @@
 
     <div class="header-cover">
         <h1>MOTORFLOW</h1>
-        <h2>Informe Técnico: Configuración, Ejecución y Manual Completo de Pruebas Unitarias</h2>
+        <h2>Informe Técnico: Configuración, Ejecución y Manual Completo de Pruebas (Unitarias y de Caja Negra)</h2>
         <div class="meta-box">
             <strong>Proyecto:</strong> Ingeniería de Software 1 (Proyecto-IS1) &nbsp;|&nbsp; 
-            <strong>Fecha:</strong> Noviembre 2026 &nbsp;|&nbsp; 
-            <strong>Estado:</strong> 100% Operativo y Verificado (86 Pruebas Implementadas)
+            <strong>Fecha:</strong> Diciembre 2026 &nbsp;|&nbsp; 
+            <strong>Estado:</strong> 100% Operativo y Verificado (118 Pruebas: 86 Unitarias + 32 de Caja Negra)
         </div>
     </div>
 
     <div class="alert alert-success">
-        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo y la suite de <strong>86 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost, Configuración Global CORS y Recursos Estáticos y Calendario Configurable de Días de Apertura y Cierres del Taller HU #71)</strong> se encuentran completamente configurados.
+        <strong>✓ Estado Global:</strong> Tanto el backend de Spring Boot, como la base de datos MySQL (<code>tallerdb</code>), el frontend interactivo, la suite de <strong>86 pruebas unitarias con JUnit 5 (incluyendo suite de Ciberseguridad, Control de Acceso RBAC, Seguridad y Cifrado BCrypt de Contraseñas HU #64, Autenticación por Token y Roles en Servidor HU #65, Almacenamiento Permanente de Fotos de Incidencias en BD HU #66, Notificaciones al Cliente, Citas Previas sin Sesión, Presupuestos Presenciales/Telefónicos, Cancelación de Reparaciones, Auto-vinculación de Clientes, Ordenación por Prioridad HU #7, Registro Cronológico de Espera HU #8, Temporizador de Mano de Obra HU #19, Supervisión de Mecánicos HU #20, Historial Técnico de Solo Lectura HU #21, Contabilidad de Tesorería sin Doble Cargo, Inmutabilidad de Facturas Bug 2.2, Recepción con Cita Previa HU #58, Gestión de Empleados HU #59, Edición de Materiales HU #60, Edición de Clientes/Vehículos HU #61, Perfil Fiscal del Cliente HU #67, Resolución de URLs en Notificaciones sin Localhost, Configuración Global CORS y Recursos Estáticos y Calendario Configurable de Días de Apertura y Cierres del Taller HU #71)</strong> y las <strong>32 pruebas funcionales de caja negra (AVL, Partición de Equivalencia, Tablas de Decisión RBAC HTTP con MockMvc, Transición de Estados y Facturación)</strong> se encuentran completamente configuradas y verificadas (<strong>118/118 PASS</strong>).
     </div>
 
     <h2 class="section-title">1. Diagnóstico y Corrección en IntelliJ IDEA</h2>
@@ -876,36 +884,417 @@
 
     <div class="page-break"></div>
 
-    <h2 class="section-title">6. Guía de Ejecución y Validación de las Pruebas</h2>
+    <h2 class="section-title">6. Pruebas Funcionales de Caja Negra (32 Casos — CN-01 a CN-32)</h2>
+
+    <div class="concept-card">
+        <strong>Definición Clave:</strong> Una <strong>prueba de caja negra</strong> (o prueba funcional basada en especificación) evalúa el sistema exclusivamente a partir de sus <strong>entradas, reglas de negocio observables, respuestas y códigos HTTP</strong>, sin depender de la implementación interna. Su objetivo es verificar que el comportamiento real del software coincide exactamente con los requisitos funcionales y de seguridad especificados.
+    </div>
+
+    <h3 class="subsection-title">6.1. Alcance y Técnicas Formales Aplicadas</h3>
+    <p>
+        La suite de caja negra se ubica en <code>backend/src/test/java/com/taller/PruebasCajaNegraTest.java</code>, organizada en 5 clases anidadas <code>@Nested</code> de JUnit 5 con Mockito y Spring <code>MockMvc</code> (<code>MockMvcBuilders.standaloneSetup</code>), validando los contratos de negocio y la API REST de MotorFlow:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 24%;">Técnica de Caja Negra</th>
+                <th style="width: 14%;">Casos</th>
+                <th style="width: 62%;">¿Qué comprueba en MotorFlow?</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Análisis de Valores Límite (AVL)</strong></td>
+                <td><code>CN-01</code> a <code>CN-16</code></td>
+                <td>Evalúa los bordes exactos (<code>mín-1</code>, <code>mín</code>, <code>máx</code>, <code>máx+1</code>) en longitud de contraseña (<code>7/8/9</code>), cupo de citas por franja (<code>1,2/3</code>) y por día (<code>8/9</code>), stock (<code>-1/0</code> y agotamiento exacto), precio (<code>0.00/0.01 €</code>), margen comercial (<code>0%–500%</code>), mano de obra, fondo inicial y año de vehículo (<code>1900–añoActual</code>).</td>
+            </tr>
+            <tr>
+                <td><strong>Partición de Equivalencia (PE)</strong></td>
+                <td><code>CN-17</code> a <code>CN-22</code></td>
+                <td>Agrupa el dominio de entradas en clases válidas e inválidas: contraseñas nulas/solo letras/solo números, franjas fuera de horario, fechas pasadas o festivos nacionales, formatos de email en citas públicas, tipos MIME en fotos de incidencias (<code>PDF/TXT</code> frente a <code>PNG</code>) y normalización de días con tildes y fechas ISO.</td>
+            </tr>
+            <tr>
+                <td><strong>Tabla de Decisión RBAC (MockMvc)</strong></td>
+                <td><code>CN-23</code> a <code>CN-28</code></td>
+                <td>Combina las condiciones de autenticación (sin token, token inválido, roles <code>CLIENTE</code>, <code>MECANICO</code>, <code>RECEPCIONISTA</code>, <code>ADMIN</code>) y validez del JSON sobre los endpoints reales <code>GET /api/configuracion</code> y <code>PUT /api/configuracion</code>, verificando códigos HTTP <code>200</code>, <code>400</code>, <code>401</code> y <code>403</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>Transición de Estados</strong></td>
+                <td><code>CN-29</code> a <code>CN-31</code></td>
+                <td>Verifica el diagrama completo de estados de una reparación (<code>PENDIENTE → EN_PROCESO → FINALIZADA → CONFIRMADA → ENTREGADA</code> y <code>PENDIENTE → CANCELADA</code>), asegurando el rechazo estricto de saltos de etapa, retrocesos, modificaciones tras cierre y estados desconocidos.</td>
+            </tr>
+            <tr>
+                <td><strong>Verificación Funcional Entrada-Salida</strong></td>
+                <td><code>CN-32</code></td>
+                <td>Comprueba el cálculo económico íntegro de una <code>Factura</code> (mano de obra, subtotal base, margen del 15%, base imponible, IVA del 21% y total final) en el límite cero y en un escenario estándar.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">6.2. Catálogo Completo de las 32 Pruebas de Caja Negra</h3>
+
+    <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 12px; margin: 8px 0; font-size: 8.4pt;">
+        <strong>Leyenda de colores (32/32 pruebas aprobadas):</strong>
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="display: inline-block; width: 14px; height: 14px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 3px;"></span>
+            Pruebas funcionales, valores límite y ciclo de estados
+        </span>
+        <span style="display: inline-flex; align-items: center; gap: 6px;">
+            <span style="display: inline-block; width: 14px; height: 14px; background: #fff1f2; border: 1px solid #fecaca; border-radius: 3px;"></span>
+            Pruebas de seguridad, validación de acceso y RBAC HTTP
+        </span>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 7%;">ID</th>
+                <th style="width: 24%;">Clase / Endpoint</th>
+                <th style="width: 43%;">Entradas y Condición de Caja Negra</th>
+                <th style="width: 26%;">Salida Esperada y Verificación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="security-row">
+                <td><strong>CN-01</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>validarFortaleza()</code></td>
+                <td><strong>[AVL]</strong> Contraseña de 7 caracteres alfanuméricos (<code>"Abc1234"</code>, límite inferior - 1).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-02</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>validarFortaleza()</code></td>
+                <td><strong>[AVL]</strong> Contraseña de exactamente 8 caracteres con letra y dígito (<code>"Abc12345"</code>).</td>
+                <td><code>assertDoesNotThrow(...)</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-03</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>validarFortaleza()</code></td>
+                <td><strong>[AVL]</strong> Contraseña de 9 caracteres (<code>"Abc123456"</code>, límite inferior + 1).</td>
+                <td><code>assertDoesNotThrow(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-04</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[AVL]</strong> 1ª cita (0 previas) y 2ª cita (1 previa) en la franja <code>"09:00"</code> de un lunes laborable.</td>
+                <td><code>assertEquals("09:00", franja)</code><br><code>assertNotNull(codigoCita)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-05</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[AVL]</strong> 3ª cita en la franja <code>"09:00"</code> existiendo ya 2 citas activas (límite por franja + 1).</td>
+                <td><code>assertThrows(IllegalStateException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-06</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[AVL]</strong> 8ª cita del día (7 previas repartidas en otras franjas, nueva en <code>"13:00"</code>).</td>
+                <td><code>assertEquals("13:00", franja)</code><br><code>assertNotNull(codigoCita)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-07</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[AVL]</strong> 9ª cita del día con 8 citas activas previas (límite diario + 1).</td>
+                <td><code>assertThrows(IllegalStateException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-08</strong></td>
+                <td><code>MaterialService</code><br><code>actualizarStock()</code></td>
+                <td><strong>[AVL]</strong> Actualizar stock disponible a <code>-1</code> (límite inferior - 1).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-09</strong></td>
+                <td><code>MaterialService</code><br><code>actualizarStock()</code></td>
+                <td><strong>[AVL]</strong> Actualizar stock disponible a <code>0</code> (límite inferior válido).</td>
+                <td><code>assertEquals(0, resp.getStockDisponible())</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-10</strong></td>
+                <td><code>MaterialService</code><br><code>usarMaterialEnReparacion()</code></td>
+                <td><strong>[AVL]</strong> Consumir exactamente 5 unidades cuando el stock disponible es 5 y el presupuesto está aceptado.</td>
+                <td><code>assertEquals(0, resp.getStockDisponible())</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-11</strong></td>
+                <td><code>MaterialService</code><br><code>usarMaterialEnReparacion()</code></td>
+                <td><strong>[AVL]</strong> Solicitar 6 unidades (<code>stock + 1</code>) con 5 unidades disponibles.</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-12</strong></td>
+                <td><code>MaterialService</code><br><code>actualizarMaterial()</code></td>
+                <td><strong>[AVL]</strong> Precio unitario <code>0.00 €</code> (inválido) frente a <code>0.01 €</code> (mínimo válido).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code><br><code>assertEquals(0.01, precioUnitario)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-13</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracion()</code></td>
+                <td><strong>[AVL]</strong> Margen comercial fuera del intervalo permitido: <code>-0.01%</code> y <code>500.01%</code>.</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-14</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracion()</code></td>
+                <td><strong>[AVL]</strong> Margen comercial en ambos límites exactos: <code>0.0%</code> y <code>500.0%</code>.</td>
+                <td><code>assertEquals(0.0, margen)</code><br><code>assertEquals(500.0, margen)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-15</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracion()</code></td>
+                <td><strong>[AVL]</strong> Tarifa mano de obra (<code>0.00</code> vs <code>0.01 €/h</code>) y fondo inicial (<code>-0.01</code> vs <code>0.00 €</code>).</td>
+                <td>Rechaza <code>0.00 €/h</code> y <code>-0.01 €</code>; acepta <code>0.01 €/h</code> y <code>0.00 €</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-16</strong></td>
+                <td><code>VehiculoService</code><br><code>actualizarVehiculo()</code></td>
+                <td><strong>[AVL]</strong> Año de fabricación: <code>1899</code> y <code>añoActual + 1</code> frente a <code>1900</code> y <code>añoActual</code>.</td>
+                <td>Rechaza <code>1899</code> y <code>añoActual+1</code>; acepta <code>1900</code> y <code>añoActual</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-17</strong></td>
+                <td><code>PasswordSecurityService</code><br><code>validarFortaleza()</code></td>
+                <td><strong>[PE]</strong> Clases inválidas de contraseña: <code>null</code>, espacios en blanco <code>"   "</code>, solo letras (<code>"abcdefgh"</code>) y solo dígitos (<code>"12345678"</code>).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-18</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[PE]</strong> Franjas horarias fuera de catálogo: <code>"08:00"</code>, <code>"14:00"</code> y <code>null</code>.</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-19</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code></td>
+                <td><strong>[PE]</strong> Particiones de fecha no laborable: fecha pasada (<code>ayer</code>) y festivo nacional en día laborable (25 de diciembre futuro).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-20</strong></td>
+                <td><code>CitaPreviaService</code><br><code>crearCita()</code> (pública)</td>
+                <td><strong>[PE]</strong> Emails inválidos (<code>"sin-arroba"</code>, <code>"a@b"</code>, <code>"a b@c.com"</code>) frente a <code>"cliente@motorflow.es"</code> solicitando estado <code>CONFIRMADA</code>.</td>
+                <td>Inválidos lanzan excepción; válido fuerza estado <code>PENDIENTE</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-21</strong></td>
+                <td><code>ReparacionService</code><br><code>registrarIncidencia()</code></td>
+                <td><strong>[PE]</strong> Adjuntos con tipo MIME no gráfico (<code>application/pdf</code>, <code>text/plain</code>) frente a imagen válida <code>image/png</code>.</td>
+                <td>PDF/TXT rechazados; PNG devuelve <code>rutaFoto</code> REST</td>
+            </tr>
+            <tr>
+                <td><strong>CN-22</strong></td>
+                <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracionCompleta()</code></td>
+                <td><strong>[PE]</strong> Día inválido (<code>"FUNDINGO"</code>), lista vacía y fecha <code>"15/08/2026"</code> frente a días con tildes <code>["MIÉRCOLES","SÁBADO"]</code> y fecha ISO <code>"2026-08-15"</code>.</td>
+                <td>Normaliza a <code>"MIERCOLES,SABADO"</code> y <code>"2026-08-15"</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-23</strong></td>
+                <td><code>PUT /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Petición HTTP con cuerpo JSON válido pero sin cabecera <code>Authorization</code>.</td>
+                <td><code>status().isUnauthorized()</code> (HTTP <code>401</code>)</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-24</strong></td>
+                <td><code>PUT /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Petición HTTP con cabecera <code>Authorization: Bearer token-invalido</code>.</td>
+                <td><code>status().isUnauthorized()</code> (HTTP <code>401</code>)</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-25</strong></td>
+                <td><code>PUT /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Petición HTTP autenticada con tokens válidos de roles <code>CLIENTE</code>, <code>MECANICO</code> y <code>RECEPCIONISTA</code>.</td>
+                <td><code>status().isForbidden()</code> (HTTP <code>403</code>) en los tres</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-26</strong></td>
+                <td><code>PUT /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Token <code>ADMIN</code> con JSON válido (<code>margenBeneficioPorcentaje: 18.0</code>, <code>precioHoraManoObra: 40.0</code>).</td>
+                <td><code>status().isOk()</code> (HTTP <code>200</code>) y JSON con valores</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-27</strong></td>
+                <td><code>PUT /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Token <code>ADMIN</code> con cuerpo JSON con valor no numérico (<code>"no-es-numero"</code>).</td>
+                <td><code>status().isBadRequest()</code> (HTTP <code>400</code>) con campo <code>error</code></td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>CN-28</strong></td>
+                <td><code>GET /api/configuracion</code><br>(<code>MockMvc</code>)</td>
+                <td><strong>[RBAC]</strong> Consulta HTTP con tokens válidos de <code>ADMIN</code>, <code>RECEPCIONISTA</code>, <code>MECANICO</code> y <code>CLIENTE</code>.</td>
+                <td>HTTP <code>200</code> para los 3 empleados; HTTP <code>403</code> para <code>CLIENTE</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-29</strong></td>
+                <td><code>ReparacionService</code><br><code>actualizarEstado()</code></td>
+                <td><strong>[Estados]</strong> Secuencia completa válida <code>PENDIENTE → EN_PROCESO → FINALIZADA → CONFIRMADA → ENTREGADA</code> y camino alternativo <code>PENDIENTE → CANCELADA</code>.</td>
+                <td>Actualización correcta en cada paso del ciclo de vida</td>
+            </tr>
+            <tr>
+                <td><strong>CN-30</strong></td>
+                <td><code>ReparacionService</code><br><code>actualizarEstado()</code></td>
+                <td><strong>[Estados]</strong> Saltos ilegales (<code>PENDIENTE → FINALIZADA/CONFIRMADA/ENTREGADA</code>, <code>EN_PROCESO → CONFIRMADA/ENTREGADA</code>, <code>FINALIZADA → ENTREGADA/CANCELADA</code>) y retrocesos (<code>FINALIZADA → EN_PROCESO</code>, <code>ENTREGADA → PENDIENTE</code>, <code>CANCELADA → EN_PROCESO</code>).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code> en todos los casos</td>
+            </tr>
+            <tr>
+                <td><strong>CN-31</strong></td>
+                <td><code>ReparacionService</code><br><code>actualizarEstado()</code></td>
+                <td><strong>[Estados]</strong> Transición hacia un nombre de estado inexistente (<code>"DESCONOCIDO"</code>).</td>
+                <td><code>assertThrows(IllegalArgumentException.class)</code></td>
+            </tr>
+            <tr>
+                <td><strong>CN-32</strong></td>
+                <td><code>Factura</code><br><code>recalcularImportes()</code></td>
+                <td><strong>[Funcional]</strong> Cálculo entrada-salida en límite cero <code>(0, 0, 35, 15, 21)</code> y caso estándar <code>(100 € piezas, 2 h × 35 €/h, 15%, 21%)</code>.</td>
+                <td>Cero da <code>0.00 €</code>; estándar da base <code>195.50 €</code>, IVA <code>41.06 €</code>, total <code>236.56 €</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">6.3. Tabla de Decisión HTTP sobre <code>/api/configuracion</code> (CN-23 a CN-28)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 26%;">Condición / Rol de Sesión</th>
+                <th style="width: 19%;"><code>GET /api/configuracion</code></th>
+                <th style="width: 23%;"><code>PUT /api/configuracion</code> (JSON válido)</th>
+                <th style="width: 22%;"><code>PUT /api/configuracion</code> (no numérico)</th>
+                <th style="width: 10%;">Casos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="security-row">
+                <td><strong>Sin cabecera <code>Authorization</code></strong></td>
+                <td><code>401 Unauthorized</code></td>
+                <td><code>401 Unauthorized</code></td>
+                <td><code>401 Unauthorized</code></td>
+                <td>CN-23</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>Token Bearer inválido / expirado</strong></td>
+                <td><code>401 Unauthorized</code></td>
+                <td><code>401 Unauthorized</code></td>
+                <td><code>401 Unauthorized</code></td>
+                <td>CN-24</td>
+            </tr>
+            <tr class="security-row">
+                <td><strong>Rol <code>CLIENTE</code></strong></td>
+                <td><code>403 Forbidden</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td>CN-25, CN-28</td>
+            </tr>
+            <tr>
+                <td><strong>Rol <code>MECANICO</code></strong></td>
+                <td><code>200 OK</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td>CN-25, CN-28</td>
+            </tr>
+            <tr>
+                <td><strong>Rol <code>RECEPCIONISTA</code></strong></td>
+                <td><code>200 OK</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td><code>403 Forbidden</code></td>
+                <td>CN-25, CN-28</td>
+            </tr>
+            <tr>
+                <td><strong>Rol <code>ADMIN</code></strong></td>
+                <td><code>200 OK</code></td>
+                <td><code>200 OK</code></td>
+                <td><code>400 Bad Request</code></td>
+                <td>CN-26, CN-27, CN-28</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">6.4. Tabla de Transiciones de Estado de Reparación Verificadas (CN-29 a CN-31)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 20%;">Estado Actual</th>
+                <th style="width: 26%;">Transiciones Permitidas</th>
+                <th style="width: 54%;">Transiciones Prohibidas Verificadas (<code>IllegalArgumentException</code>)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>PENDIENTE</strong></td>
+                <td><code>EN_PROCESO</code>, <code>CANCELADA</code></td>
+                <td><code>FINALIZADA</code>, <code>CONFIRMADA</code>, <code>ENTREGADA</code> (saltos directos), <code>"DESCONOCIDO"</code></td>
+            </tr>
+            <tr>
+                <td><strong>EN_PROCESO</strong></td>
+                <td><code>FINALIZADA</code>, <code>CANCELADA</code></td>
+                <td><code>CONFIRMADA</code> (salto), <code>ENTREGADA</code> (salto), <code>PENDIENTE</code> (retroceso)</td>
+            </tr>
+            <tr>
+                <td><strong>FINALIZADA</strong></td>
+                <td><code>CONFIRMADA</code></td>
+                <td><code>ENTREGADA</code> (salto), <code>CANCELADA</code> (prohibida), <code>EN_PROCESO</code> / <code>PENDIENTE</code> (retrocesos)</td>
+            </tr>
+            <tr>
+                <td><strong>CONFIRMADA</strong></td>
+                <td><code>ENTREGADA</code></td>
+                <td><code>CANCELADA</code> (prohibida) y retrocesos a estados anteriores</td>
+            </tr>
+            <tr>
+                <td><strong>ENTREGADA</strong></td>
+                <td><em>Estado terminal</em></td>
+                <td><code>PENDIENTE</code> (inmutable; bloquea cualquier modificación de estado)</td>
+            </tr>
+            <tr>
+                <td><strong>CANCELADA</strong></td>
+                <td><em>Estado terminal</em></td>
+                <td><code>EN_PROCESO</code> (inmutable; bloquea cualquier reactivación)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">7. Guía de Ejecución y Validación de las Pruebas</h2>
     
     <h3 class="subsection-title">A. Ejecución desde IntelliJ IDEA:</h3>
     <ol>
         <li>En la vista de proyecto lateral, despliega la ruta: <code>backend &gt; src &gt; test &gt; java &gt; com.taller</code>.</li>
-        <li>Haz clic derecho sobre el archivo <strong><code>PruebasUnitariasTest.java</code></strong>.</li>
-        <li>Selecciona la opción <strong>Run 'PruebasUnitariasTest'</strong> (o atajo de teclado Mayús+F10 / Ctrl+Shift+F10).</li>
-        <li>En el panel inferior de IntelliJ se mostrarán los <strong>86 tests con el check verde de aprobación</strong>.</li>
+        <li>Haz clic derecho sobre <strong><code>PruebasUnitariasTest.java</code></strong>, <strong><code>PruebasCajaNegraTest.java</code></strong> o directamente sobre el paquete <code>com.taller</code> para lanzar toda la suite junta.</li>
+        <li>Selecciona la opción <strong>Run</strong> (o atajo de teclado Mayús+F10 / Ctrl+Shift+F10).</li>
+        <li>En el panel inferior de IntelliJ se mostrarán los <strong>118 tests con el check verde de aprobación</strong> (86 unitarios + 32 de caja negra).</li>
     </ol>
 
     <h3 class="subsection-title">B. Ejecución por consola con Maven:</h3>
-    <p>Desde una terminal de PowerShell en la carpeta <code>backend</code>, ejecuta el comando de pruebas:</p>
-    <div class="code-block">.\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest</div>
+    <p>Desde una terminal de PowerShell en la raíz del proyecto o en la carpeta <code>backend</code>, ejecuta el comando de pruebas:</p>
+    <div class="code-block">.\backend\apache-maven-3.9.6\bin\mvn.cmd -f backend\pom.xml test
+# También puedes ejecutar cada suite por separado con -Dtest=PruebasUnitariasTest o -Dtest=PruebasCajaNegraTest</div>
 
-    <h3 class="subsection-title">Salida esperada en consola (suite completa de 86 pruebas):</h3>
+    <h3 class="subsection-title">Salida real verificada en consola (suite completa de 118 pruebas + JaCoCo):</h3>
     <div class="code-block">[INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+[INFO] Running com.taller.PruebasCajaNegraTest$VerificacionFuncionalFacturacion
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.099 s
+[INFO] Running com.taller.PruebasCajaNegraTest$TransicionEstadosReparacion
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 3.077 s
+[INFO] Running com.taller.PruebasCajaNegraTest$TablaDecisionRbacApi
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 2.917 s
+[INFO] Running com.taller.PruebasCajaNegraTest$ParticionEquivalencia
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.389 s
+[INFO] Running com.taller.PruebasCajaNegraTest$AnalisisValoresLimite
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 0.330 s
 [INFO] Running com.taller.PruebasUnitariasTest
-[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- in com.taller.PruebasUnitariasTest
+[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0 -- Time elapsed: 4.998 s
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 86, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 118, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
+[INFO] --- jacoco:0.8.14:report (report) @ backend ---
+[INFO] Analyzed bundle 'backend' with 55 classes
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------</div>
 
-    <h2 class="section-title">7. Pasos para Crear una Nueva Prueba Unitaria de Seguridad (Checklist Rápido)</h2>
+    <h2 class="section-title">8. Pasos para Crear una Nueva Prueba Unitaria de Seguridad (Checklist Rápido)</h2>
     <ol>
         <li><strong>Identificar el vector o regla de seguridad:</strong> Determinar qué condición de autorización o validación (rol, contraseña, token) debe proteger la operación.</li>
         <li><strong>Configurar el escenario malicioso o no autorizado (Arrange):</strong> Simular mediante Mocks al actor no permitido (ej. un usuario con rol inadecuado o credenciales inválidas).</li>
@@ -914,9 +1303,9 @@
     </ol>
 
     <div class="alert alert-info">
-        <strong>Archivos entregables disponibles en la carpeta <code>Pruebas_unitarias/</code>:</strong>
+        <strong>Archivos entregables disponibles en la carpeta <code>Pruebas/</code>:</strong>
         <ul>
-            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico completo con la suite de 86 pruebas y módulo de seguridad.</li>
+            <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf</code>: Informe técnico unificado con la suite completa de 118 pruebas (86 unitarias y 32 de caja negra) y el módulo de seguridad.</li>
             <li><code>DOCUMENTO_CAMBIOS_Y_PRUEBAS.html</code>: Versión interactiva para navegador.</li>
             <li><code>CODIGO_PRUEBAS_UNITARIAS.txt</code>: Archivo de texto con el código Java íntegro de las 86 pruebas unitarias listo para copiar.</li>
         </ul>

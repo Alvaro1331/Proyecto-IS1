@@ -106,7 +106,7 @@ El sistema dispone de una suite integral de **86 pruebas unitarias automatizadas
     .\apache-maven-3.9.6\bin\mvn.cmd test -Dtest=PruebasUnitariasTest
     ```
     Además, `backend/pom.xml` integra `jacoco-maven-plugin` (`0.8.14`) en fase `test` para generar informes de cobertura, y el workflow de GitHub Actions (`.github/workflows/main_motorflow-app.yml`) ejecuta automáticamente toda la suite en cada `push` a `main` antes del despliegue en Azure.
-- **Documentación de pruebas entregable:** En la carpeta `Pruebas_unitarias/` están disponibles el informe técnico interactivo (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`), su versión lista para imprimir (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`) y el código íntegro (`CODIGO_PRUEBAS_UNITARIAS.txt`).
+- **Documentación de pruebas entregable:** En la carpeta `Pruebas/` están disponibles el informe técnico unificado (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`), su versión lista para imprimir (`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`) con las **118 pruebas** (86 unitarias + 32 de caja negra) y el código íntegro de unitarias (`CODIGO_PRUEBAS_UNITARIAS.txt`).
 
 ### Módulos y Arquitectura Avanzada
 
@@ -126,7 +126,7 @@ Además del código fuente, el repositorio y GitHub centralizan toda la document
 - **[Tablero Kanban en GitHub Projects](https://github.com/users/Alvaro1331/projects/2):** Seguimiento visual del estado de todas las Historias de Usuario e Issues.
 - **[`Historias_de_usuario/`](Historias_de_usuario/):** Catálogo completo con **46 Historias de Usuario activas** (más trazabilidad de épicas y RRTTFF) bajo criterios INVEST en HTML y PDF ([`DOCUMENTO_HISTORIAS_DE_USUARIO.html`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.html) y [`DOCUMENTO_HISTORIAS_DE_USUARIO.pdf`](Historias_de_usuario/DOCUMENTO_HISTORIAS_DE_USUARIO.pdf)).
 - **[`Gestión_de_riesgos/`](Gesti%C3%B3n_de_riesgos/):** Matriz completa de análisis de riesgos y plan RSGR ([`ANALISIS_DE_RIESGOS.xlsx`](Gesti%C3%B3n_de_riesgos/ANALISIS_DE_RIESGOS.xlsx), [`GESTION_DE_RIESGOS_RELEVANTES.docx`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.docx) y [`GESTION_DE_RIESGOS_RELEVANTES.pdf`](Gesti%C3%B3n_de_riesgos/GESTION_DE_RIESGOS_RELEVANTES.pdf)).
-- **[`Pruebas_unitarias/`](Pruebas_unitarias/):** Informe técnico de cambios y las 86 pruebas unitarias ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas_unitarias/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas_unitarias/CODIGO_PRUEBAS_UNITARIAS.txt)).
+- **[`Pruebas/`](Pruebas/):** Informe técnico unificado de cambios y pruebas —86 unitarias y 32 de caja negra— ([`DOCUMENTO_CAMBIOS_Y_PRUEBAS.html`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.html), [`DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf`](Pruebas/DOCUMENTO_CAMBIOS_Y_PRUEBAS.pdf) y [`CODIGO_PRUEBAS_UNITARIAS.txt`](Pruebas/CODIGO_PRUEBAS_UNITARIAS.txt)).
 - **[`Revisiones/`](Revisiones/):** Actas oficiales de las Revisiones Técnicas Formales realizadas ([`Revisadores/`](Revisiones/Revisadores/)) y recibidas ([`Revisados/`](Revisiones/Revisados/)).
 - **Memoria Final del Proyecto:** *(Disponible en la Release definitiva `v1.0.0` de GitHub junto con el documento unificado de entrega final).*
 
