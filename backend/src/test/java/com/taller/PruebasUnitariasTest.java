@@ -81,7 +81,7 @@ public class PruebasUnitariasTest {
      * Verifica la correcta inicialización de los atributos de un Material del inventario
      * (nombre, descripción, stock disponible y precio unitario).
 
-    // PRUEBAS ADICIONALES POR HISTORIA DE USUARIO (65 - 84)
+    // PRUEBAS ADICIONALES POR HISTORIA DE USUARIO (65 - 86)
     // =========================================================================
 
      */
@@ -732,7 +732,7 @@ public class PruebasUnitariasTest {
 
      */
     @Test
-    @DisplayName("Prueba 25 (HU #6): Configuración de taller rechaza margen negativo o tarifa <= 0")
+    @DisplayName("Prueba 25 (HU #73): Configuración de taller rechaza margen negativo o tarifa <= 0")
     void test25_ConfiguracionTallerRechazaValoresInvalidos() {
         ConfiguracionTallerRepository configRepo = mock(ConfiguracionTallerRepository.class);
         ConfiguracionTallerService service = new ConfiguracionTallerService();
@@ -1107,7 +1107,7 @@ public class PruebasUnitariasTest {
 
      */
     @Test
-    @DisplayName("Prueba 38 (HU #13): Obtener materiales con stock bajo filtra correctamente por umbral")
+    @DisplayName("Prueba 38 (HU #27): Obtener materiales con stock bajo filtra correctamente por umbral")
     void test38_ObtenerMaterialesStockBajo() {
         MaterialRepository matRepo = mock(MaterialRepository.class);
         MaterialService service = new MaterialService();
@@ -1123,7 +1123,7 @@ public class PruebasUnitariasTest {
     }
 
     @Test
-    @DisplayName("Prueba 39 (HU #12/#13): Aumentar stock de material registra gasto de compra en Tesorería")
+    @DisplayName("Prueba 39 (HU #32/#74): Aumentar stock de material registra gasto de compra en Tesorería")
     void test39_AumentarStockRegistraGastoTesoreria() {
         MaterialRepository matRepo = mock(MaterialRepository.class);
         ReparacionService repService = mock(ReparacionService.class);

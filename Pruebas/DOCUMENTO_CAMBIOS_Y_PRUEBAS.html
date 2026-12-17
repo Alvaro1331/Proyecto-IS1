@@ -250,7 +250,7 @@
 
     <h3 class="subsection-title">4.1. ¿Por qué son vitales las Pruebas Unitarias de Seguridad?</h3>
     <p>
-        En ingeniería de software moderna, la seguridad no se prueba únicamente al final con escaneos de red o penetration testing; se implementa y valida en el código desde el nivel unitario (**Security by Design**). Las pruebas unitarias de seguridad permiten certificar:
+        En ingeniería de software moderna, la seguridad no se prueba únicamente al final con escaneos de red o penetration testing; se implementa y valida en el código desde el nivel unitario (<strong>Security by Design</strong>). Las pruebas unitarias de seguridad permiten certificar:
     </p>
     <ul>
         <li><strong>Control de Acceso Basado en Roles (RBAC):</strong> Asegurar que un usuario autenticado con un rol técnico (ej. <code>MECANICO</code>) o externo (ej. <code>CLIENTE</code>) no pueda ejecutar operaciones reservadas a la administración o recepción (ej. abrir órdenes o facturar).</li>
@@ -510,7 +510,7 @@
             <tr>
                 <td><strong>25</strong></td>
                 <td><code>ConfiguracionTallerService</code><br><code>actualizarConfiguracion()</code></td>
-                <td><strong>(HU #6) VALIDACIÓN DE TARIFAS Y MÁRGENES:</strong> Comprueba que no se permiten márgenes negativos, tarifas por hora &le; 0 ni fondos iniciales negativos.</td>
+                <td><strong>(HU #73) VALIDACIÓN DE TARIFAS Y MÁRGENES:</strong> Comprueba que no se permiten márgenes negativos, tarifas por hora &le; 0 ni fondos iniciales negativos.</td>
                 <td><code>assertThrows(IllegalArgumentException.class, ...)</code></td>
             </tr>
             <tr>
@@ -588,13 +588,13 @@
             <tr>
                 <td><strong>38</strong></td>
                 <td><code>MaterialService</code><br><code>obtenerStockBajo()</code></td>
-                <td><strong>(HU #13) ALERTA DE MATERIALES CON STOCK BAJO:</strong> Comprueba que se devuelven exclusivamente los materiales por debajo del umbral configurado.</td>
+                <td><strong>(HU #27) ALERTA DE MATERIALES CON STOCK BAJO:</strong> Comprueba que se devuelven exclusivamente los materiales por debajo del umbral configurado.</td>
                 <td><code>assertEquals(1, bajos.size())</code><br><code>assertEquals(2, stockDisponible)</code></td>
             </tr>
             <tr>
                 <td><strong>39</strong></td>
                 <td><code>MaterialService</code><br><code>actualizarStock()</code></td>
-                <td><strong>(HU #12/#13) REPOSICIÓN DE STOCK Y GASTO EN TESORERÍA:</strong> Verifica que incrementar el stock registra automáticamente el gasto de compra en Tesorería.</td>
+                <td><strong>(HU #32/#74) REPOSICIÓN DE STOCK Y GASTO EN TESORERÍA:</strong> Verifica que incrementar el stock registra automáticamente el gasto de compra en Tesorería.</td>
                 <td><code>assertEquals(8, stock)</code><br><code>verify(repService).registrarGastoCompraStock(...)</code></td>
             </tr>
             <tr>
